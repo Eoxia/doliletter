@@ -1016,6 +1016,11 @@ $linkedLinksFavorite = array_filter($linkedLinks, function ($linkedItem) {
 $linkedLinks = array_filter($linkedLinks, function ($linkedItem) {
     return $linkedItem->array_options['options_favorite'] != 1;
 });
+// A YouTube link offered as a link is played in the page too, in a smaller player than a featured one
+$linkedVideos = array_filter($linkedLinks, function ($linkedItem) {
+    return doliletter_spread_get_youtube_embed_url((string) $linkedItem->url) !== '';
+});
+$linkedLinks = array_diff_key($linkedLinks, $linkedVideos);
 
 
 $signSignatory     = null;

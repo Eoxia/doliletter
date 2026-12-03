@@ -248,6 +248,58 @@ body {
     margin: 16px 0;
 }
 
+/* Lien YouTube : la video se lit dans la page (public_spread_youtube_video.tpl.php), a la largeur de la
+   page pour une video a lire, en vignettes pour une video proposee en lien */
+.spread-video {
+    margin: 0 0 16px;
+    background: #fff;
+    border-radius: 8px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+    overflow: hidden;
+}
+
+.spread-video__frame {
+    position: relative;
+    aspect-ratio: 16 / 9;
+    background: #000;
+}
+
+.spread-video__frame iframe {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    border: 0;
+}
+
+.spread-video__label {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin: 0;
+    padding: 10px 14px;
+    font-size: 14px;
+    font-weight: 600;
+    color: #0f172a;
+    overflow-wrap: anywhere;
+}
+
+.spread-video__label .fa-youtube {
+    font-size: 18px;
+    color: #ff0000;
+}
+
+.spread-videos {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 360px), 1fr));
+    gap: 16px;
+    margin: 16px 0;
+}
+
+.spread-videos .spread-video {
+    margin: 0;
+}
+
 .linked-files-grid {
     display: grid;
     grid-template-columns: repeat(4, 1fr);
@@ -1524,13 +1576,12 @@ $spreadObjectTitle = !empty($objectLabel) ? $objectLabel : $objectRef;
 
             <?php if (!empty($linkedLinksFavorite)) { ?>
                 <div class="linked-links-section">
-                    <?php foreach ($linkedLinksFavorite as $link) { 
-                        if (strpos($link->url, "youtube.com/watch?v=") !== false) { ?>
-                            <?php
-                            $videoId = preg_replace('/.*v=([^&]+).*/', '$1', $link->url);
-                            ?>
-                            <iframe width="100%" height="600px" src="https://www.youtube.com/embed/<?php echo htmlspecialchars($videoId); ?>" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
-                        <?php } else { ?>
+                    <?php foreach ($linkedLinksFavorite as $link) {
+                        $youtubeEmbedUrl = doliletter_spread_get_youtube_embed_url((string) $link->url);
+                        if ($youtubeEmbedUrl !== '') {
+                            $youtubeLabel = (string) $link->label;
+                            require __DIR__ . '/public_spread_youtube_video.tpl.php';
+                        } else { ?>
                             <object
                                 name="objectpreview"
                                 data="<?php echo htmlspecialchars($link->url); ?>"
@@ -1573,15 +1624,17 @@ $spreadObjectTitle = !empty($objectLabel) ? $objectLabel : $objectRef;
             </div>
             <?php } ?>
 
-            <?php if (!empty($isDigiriskRiskObject)) {
-                require __DIR__ . '/digiriskdolibarr_public_info.tpl.php';
-            } ?>
-
-            <?php if ($spreadStepsMode == 'manager') { ?>
-            <div id="spread-step-sign" class="spread-steps__anchor"></div>
+            <!-- Videos et liens proposes en lien : avec les fichiers a telecharger, avant la signature, pour
+                 etre consultes avant de signer et non decouverts sous le bouton -->
+            <?php if (!empty($linkedVideos)) { ?>
+                <div class="spread-videos">
+                    <?php foreach ($linkedVideos as $link) {
+                        $youtubeEmbedUrl = doliletter_spread_get_youtube_embed_url((string) $link->url);
+                        $youtubeLabel    = (string) $link->label;
+                        require __DIR__ . '/public_spread_youtube_video.tpl.php';
+                    } ?>
+                </div>
             <?php } ?>
-            <div id="bottomSignBtnPlaceholder" style="text-align: right; margin-top: 15px; margin-bottom: 30px;"></div>
-
 
             <?php if (!empty($linkedLinks)) { ?>
                 <div class="linked-files-section">
@@ -1606,6 +1659,15 @@ $spreadObjectTitle = !empty($objectLabel) ? $objectLabel : $objectRef;
                     </div>
                 </div>
             <?php } ?>
+
+            <?php if (!empty($isDigiriskRiskObject)) {
+                require __DIR__ . '/digiriskdolibarr_public_info.tpl.php';
+            } ?>
+
+            <?php if ($spreadStepsMode == 'manager') { ?>
+            <div id="spread-step-sign" class="spread-steps__anchor"></div>
+            <?php } ?>
+            <div id="bottomSignBtnPlaceholder" style="text-align: right; margin-top: 15px; margin-bottom: 30px;"></div>
 
             <?php if (!empty($sign) && empty($signSignatory)) { ?>
             <!-- A sign token was provided but does not resolve: never fall back to the global list -->
