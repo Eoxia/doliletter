@@ -192,14 +192,12 @@ require_once DOL_DOCUMENT_ROOT . '/core/tpl/extrafields_list_array_fields.tpl.ph
 $object->fields = dol_sort_array($object->fields, 'position');
 $arrayfields    = dol_sort_array($arrayfields, 'position');
 
-// Permissions
-// $permissiontoread   = $user->hasRight($object->module, $object->element, 'read');
-// $permissiontoadd    = $user->hasRight($object->module, $object->element, 'write');
-// $permissiontodelete = $user->hasRight($object->module, $object->element, 'delete');
-
-$permissiontoread   = 1;
-$permissiontoadd    = 1;
-$permissiontodelete = 1;
+// Permissions: the attendance sheet has no read/write/delete rights of its own, so the list
+// follows the module read right and the right to manage the users of a spread. The mass
+// actions (archive, delete) are offered and run only with the latter.
+$permissiontoread   = $user->hasRight('doliletter', 'lire');
+$permissiontoadd    = $user->hasRight('doliletter', 'spread', 'write');
+$permissiontodelete = $user->hasRight('doliletter', 'spread', 'write');
 
 
 // Security check
@@ -243,9 +241,9 @@ if (empty($resHook)) {
     }
 
     // Mass actions
-    $objectclass = 'Control';
-    $objectlabel = 'Control';
-    $uploaddir   = $conf->digiquali->dir_output;
+    $objectclass = 'DoliletterAttendanceSheet';
+    $objectlabel = 'DoliletterAttendanceSheet';
+    $uploaddir   = $conf->doliletter->dir_output;
 
     require_once DOL_DOCUMENT_ROOT . '/core/actions_massactions.inc.php';
 
