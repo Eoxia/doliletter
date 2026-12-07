@@ -141,9 +141,13 @@ $excludeFields = array_merge($excludeFields, ['number_of_users', 'label', 'publi
 // Initialize array of search criterias
 $searchAll = trim(GETPOST('search_all'));
 $search    = [];
-$search['status'] = [0, 1,2];
+// Status filter: a multiselect, so that the default set (every status but archived) is posted back as
+// such. A single select showed only the last value of [0, 1, 2], "Expired", and every submit of the list
+// (search, sort, mass action confirmation) then filtered on it and dropped the checked lines
+$object->fields['status']['searchmulti'] = 1;
+$search['status'] = saturne_get_status_search_filter([0, 1, 2]);
 foreach ($object->fields as $key => $val) {
-    if (GETPOST('search_' . $key, 'alpha') !== '') {
+    if ($key != 'status' && GETPOST('search_' . $key, 'alpha') !== '') {
         $search[$key] = GETPOST('search_' . $key, 'alpha');
     }
     if (isset($val['type']) && in_array($val['type'], ['date', 'datetime', 'timestamp'])) {
