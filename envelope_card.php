@@ -1899,16 +1899,11 @@ if ($object->id > 0 && (empty($action) || ($action != 'edit' && $action != 'conf
 			$relativepath = $objref.'/'.$objref.'.pdf';
 			$filedir = $conf->doliletter->dir_output.'/'.$object->element.'/'.$objref;
 			$generated_files = dol_dir_list($filedir.'/', 'files');
-			$document_generated = 0;
-			foreach ($generated_files as $generated_file) {
-				if (!preg_match('/specimen/', $generated_file['name'])) {
-					$document_generated += 1;
-				}
-			}
 			$urlsource = $_SERVER["PHP_SELF"]."?id=".$object->id;
 			$genallowed = $user->rights->doliletter->envelope->read; // If you can read, you can build the PDF to read content
 			$delallowed = $user->rights->doliletter->envelope->write; // If you can create/edit, you can remove a file on card
-			print dolilettershowdocuments('doliletter:Envelope', $object->element.'/'.$objref, $filedir, $urlsource, $object->status >= 5 ? 0 : $genallowed, 0, $conf->global->DOLILETTER_ENVELOPE_ADDON_PDF, 1, 0, 0, $langs->trans('Envelope'), 0, '', '', '', $langs->defaultlang, $object->status < 3 ? ( $document_generated > 0 ? 0 : 1) : 0, $document_generated > 0 ? $langs->trans('DocumentHasAlreadyBeenGenerated') : $langs->trans('EnvelopeMustBeLockedToGenerateDocument'));
+			// The letter can be generated at every status: unsigned specimen before the lock, signed letter after, same content
+			print dolilettershowdocuments('doliletter:Envelope', $object->element.'/'.$objref, $filedir, $urlsource, $genallowed, 0, $conf->global->DOLILETTER_ENVELOPE_ADDON_PDF, 1, 0, '', $langs->trans('Envelope'));
 		}
 
 		if ($object->status == 3 || $object->status == 6) {
