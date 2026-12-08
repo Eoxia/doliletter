@@ -346,7 +346,7 @@ class modDoliLetter extends DolibarrModules {
 			'langs'=>'doliletter@doliletter', // Lang file to use (without .lang) by module. File must be in langs/code_CODE/ directory.
 			'position'=>1000 + $r,
 			'enabled'=>'$conf->doliletter->enabled', // Define condition to show or hide menu entry. Use '$conf->doliletter->enabled' if entry must be visible if module is enabled.
-			'perms'=>'1', // Use 'perms'=>'$user->rights->doliletter->letter->read' if you want your menu with a permission rules
+			'perms'=>'$user->hasRight("doliletter", "read")', // Same right as the index page, which answers « Access denied » without it (Digirisk#6005)
 			'target'=>'',
 			'user'=>2, // 0=Menu for internal users, 1=external users, 2=both
 		);
@@ -361,7 +361,7 @@ class modDoliLetter extends DolibarrModules {
 			'langs'=>'doliletter@doliletter', // Lang file to use (without .lang) by module. File must be in langs/code_CODE/ directory.
 			'position'=>1000 + $r,
 			'enabled'=>'$conf->doliletter->enabled', // Define condition to show or hide menu entry. Use '$conf->doliletter->enabled' if entry must be visible if module is enabled.
-			'perms'=>'1', // Use 'perms'=>'$user->rights->doliletter->letter->read' if you want your menu with a permission rules
+			'perms'=>'$user->hasRight("doliletter", "read")', // Same right as the index page
 			'target'=>'',
 			'user'=>2, // 0=Menu for internal users, 1=external users, 2=both
 		);
@@ -375,7 +375,7 @@ class modDoliLetter extends DolibarrModules {
 			'langs'=>'doliletter@doliletter', // Lang file to use (without .lang) by module. File must be in langs/code_CODE/ directory.
 			'position'=>1100+$r,
 			'enabled'=>'$conf->doliletter->enabled',  // Define condition to show or hide menu entry. Use '$conf->doliletter->enabled' if entry must be visible if module is enabled. Use '$leftmenu==\'system\'' to show if leftmenu system is selected.
-			'perms'=>'1', // Use 'perms'=>'$user->rights->doliletter->level1->level2' if you want your menu with a permission rules
+			'perms'=>'$user->hasRight("doliletter", "envelope", "read")', // Same right as the list of envelopes
 			'target'=>'',
 			'user'=>0, // 0=Menu for internal users, 1=external users, 2=both
 		);
@@ -389,7 +389,7 @@ class modDoliLetter extends DolibarrModules {
 			'langs'=>'doliletter@doliletter', // Lang file to use (without .lang) by module. File must be in langs/code_CODE/ directory.
 			'position'=>1100+$r,
 			'enabled'=>'$conf->doliletter->enabled',  // Define condition to show or hide menu entry. Use '$conf->doliletter->enabled' if entry must be visible if module is enabled. Use '$leftmenu==\'system\'' to show if leftmenu system is selected.
-			'perms'=>'1', // Use 'perms'=>'$user->rights->doliletter->level1->level2' if you want your menu with a permission rules
+			'perms'=>'$user->hasRight("doliletter", "envelope", "write")', // Creating an envelope needs the write right
 			'target'=>'',
 			'user'=>0, // 0=Menu for internal users, 1=external users, 2=both
 		);
@@ -404,7 +404,7 @@ class modDoliLetter extends DolibarrModules {
 			'langs'=>'doliletter@doliletter', // Lang file to use (without .lang) by module. File must be in langs/code_CODE/ directory.
 			'position'=>1100+$r,
 			'enabled'=>'$conf->doliletter->enabled',  // Define condition to show or hide menu entry. Use '$conf->doliletter->enabled' if entry must be visible if module is enabled. Use '$leftmenu==\'system\'' to show if leftmenu system is selected.
-			'perms'=>'1', // Use 'perms'=>'$user->rights->doliletter->level1->level2' if you want your menu with a permission rules
+			'perms'=>'$user->hasRight("doliletter", "lire")', // Right the list of spreads asks for (#747)
 			'target'=>'',
 			'user'=>0, // 0=Menu for internal users, 1=external users, 2=both
 		);

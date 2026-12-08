@@ -163,10 +163,10 @@ include DOL_DOCUMENT_ROOT.'/core/tpl/extrafields_list_array_fields.tpl.php';
 $object->fields = dol_sort_array($object->fields, 'position');
 $arrayfields = dol_sort_array($arrayfields, 'position');
 
-$permissiontoread = $user->rights->doliletter->envelope->read;
-$permissiontoadd = $user->rights->doliletter->envelope->write; // Used by the include of actions_addupdatedelete.inc.php and actions_lineupdown.inc.php
-$permissiontodelete = $user->rights->doliletter->envelope->delete || ($permissiontoadd && isset($object->status));
-$permissionnote = $user->rights->doliletter->envelope->write; // Used by the include of actions_setnotes.inc.php
+$permissiontoread = $user->hasRight('doliletter', 'envelope', 'read');
+$permissiontoadd = $user->hasRight('doliletter', 'envelope', 'write'); // Used by the include of actions_addupdatedelete.inc.php and actions_lineupdown.inc.php
+$permissiontodelete = $user->hasRight('doliletter', 'envelope', 'delete') || ($permissiontoadd && isset($object->status));
+$permissionnote = $user->hasRight('doliletter', 'envelope', 'write'); // Used by the include of actions_setnotes.inc.php
 $permissiondellink = $user->rights->envelope->letter->write; // Used by the include of actions_dellink.inc.php
 $upload_dir = $conf->doliletter->multidir_output[$conf->entity];
 
