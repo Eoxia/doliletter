@@ -73,6 +73,7 @@ Content = Content
 SendLetter = Send the letter
 AlreadySigned = The letter has already been signed
 MustBeSignedBeforeSending = This letter must be signed and locked before being sent
+NoEmailForReceiverSendByLetter = Neither the contact nor the third party has an email address: send this letter by post
 receivers = Recipients
 EnvelopeSendbyLetterTrigger = Sent by post
 EnvelopeCreateTrigger = Letter created
@@ -271,7 +272,7 @@ SpreadDocumentDownloadHelp = Offered for download on the spread page
 SpreadDocumentRead = To read
 SpreadDocumentReadHelp = Shown in full on the spread page, to read before signing
 SpreadDocumentLink = As a link
-SpreadDocumentLinkHelp = Offered as a link on the spread page
+SpreadDocumentLinkHelp = Offered as a link on the spread page; a YouTube video plays right in it
 SpreadDocumentModeSaved = Document of the spread updated
 ErrorSpreadDocumentMode = This document could not be updated
 ErrorSpreadDocumentTooLarge = File too large: the maximum size allowed for an upload is %s
@@ -281,6 +282,7 @@ SpreadFileKindSheet = Spreadsheet
 SpreadFileKindSlides = Presentation
 SpreadFileKindArchive = Archive
 SpreadFileKindOther = File
+SpreadReadDocument = Read the document
 
 # Spread signatories
 SpreadSignatoriesTitle = Spread signatories

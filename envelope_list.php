@@ -76,8 +76,8 @@ $contextpage = GETPOST('contextpage', 'aZ') ? GETPOST('contextpage', 'aZ') : 'do
 $backtopage = GETPOST('backtopage', 'alpha'); // Go back to a dedicated page
 $optioncss = GETPOST('optioncss', 'aZ'); // Option for the css output (always '' except when 'print')
 
-$fromtype = GETPOST('fromtype', 'alpha'); // element type
-$fromid = GETPOST('fromid', 'int'); //element id
+$fromtype = GETPOST('fromtype', 'aZ09'); // element type
+$fromid = GETPOSTINT('fromid'); //element id
 
 $id = GETPOST('id', 'int');
 
@@ -151,7 +151,14 @@ if (!empty($fromtype)) {
 			$objectLinked = new Contact($db);
 			$prehead = 'contact_prepare_head';
 			break;
+		default :
+			// Unknown element type: the whole list, rather than a fatal error on $objectLinked
+			$fromtype = '';
+			$fromid = 0;
+			break;
 	}
+}
+if (!empty($fromtype)) {
 	$objectLinked->fetch($fromid);
 	$head = $prehead($objectLinked);
 	$linkedObjectsArray = array('thirdparty', 'contact','project');
@@ -162,8 +169,13 @@ $search_all = GETPOST('search_all', 'alphanohtml') ? GETPOST('search_all', 'alph
 $search = array();
 
 foreach ($object->fields as $key => $val) {
-	if (GETPOST($key, 'alpha') !== '') {
-		$search[$key] = GETPOST($key, 'alpha');
+	// Search inputs are named search_<field>, the thirdparty, contact and project selectors keep the bare field name
+	$searchValue = GETPOST('search_'.$key, 'alpha');
+	if ($searchValue === '') {
+		$searchValue = GETPOST($key, 'alpha');
+	}
+	if ($searchValue !== '') {
+		$search[$key] = $searchValue;
 	}
 	if (preg_match('/^(date|timestamp|datetime)/', $val['type'])) {
 		$search[$key.'_dtstart'] = dol_mktime(0, 0, 0, GETPOST('search_'.$key.'_dtstartmonth', 'int'), GETPOST('search_'.$key.'_dtstartday', 'int'), GETPOST('search_'.$key.'_dtstartyear', 'int'));
@@ -214,11 +226,11 @@ include DOL_DOCUMENT_ROOT.'/core/tpl/extrafields_list_array_fields.tpl.php';
 $object->fields = dol_sort_array($object->fields, 'position');
 $arrayfields = dol_sort_array($arrayfields, 'position');
 
-$permissiontoread = $user->rights->doliletter->envelope->read;
-$permissiontoadd = $user->rights->doliletter->envelope->write; // Used by the include of actions_addupdatedelete.inc.php and actions_lineupdown.inc.php
-$permissiontodelete = $user->rights->doliletter->envelope->delete || ($permissiontoadd && isset($object->status));
-$permissionnote = $user->rights->doliletter->envelope->write; // Used by the include of actions_setnotes.inc.php
-$permissiondellink = isset($user->rights->doliletter->envelope->write) ? $user->rights->doliletter->envelope->write : 0; // Used by the include of actions_dellink.inc.php
+$permissiontoread = $user->hasRight('doliletter', 'envelope', 'read');
+$permissiontoadd = $user->hasRight('doliletter', 'envelope', 'write'); // Used by the include of actions_addupdatedelete.inc.php and actions_lineupdown.inc.php
+$permissiontodelete = $user->hasRight('doliletter', 'envelope', 'delete') || ($permissiontoadd && isset($object->status));
+$permissionnote = $user->hasRight('doliletter', 'envelope', 'write'); // Used by the include of actions_setnotes.inc.php
+$permissiondellink = $user->hasRight('doliletter', 'envelope', 'write'); // Used by the include of actions_dellink.inc.php
 $upload_dir = $conf->doliletter->multidir_output[$conf->entity];
 
 // Security check (enable the most restrictive one)
@@ -309,7 +321,7 @@ if (isset($extrafields->attributes[$object->table_element]['label']) && is_array
 	$sql .= " LEFT JOIN ".MAIN_DB_PREFIX.$object->table_element."_extrafields as ef on (t.rowid = ef.fk_object)";
 }
 if (dol_strlen($fromtype) > 0 && !in_array($fromtype, $linkedObjectsArray)) {
-	$sql .= ' LEFT JOIN ' . MAIN_DB_PREFIX . 'element_element as e on (e.fk_source = ' .$fromid. ' AND e.sourcetype="' . $fromtype . '" AND e.targettype = "doliletter_envelope")';
+	$sql .= ' LEFT JOIN ' . MAIN_DB_PREFIX . "element_element as e on (e.fk_source = " . ((int) $fromid) . " AND e.sourcetype = '" . $db->escape($fromtype) . "' AND e.targettype = 'doliletter_envelope')";
 }
 // Add table from hooks
 $parameters = array();
@@ -416,7 +428,7 @@ llxHeader('', $title, $help_url, '', 0, 0, $morejs, $morecss, '', 'saturne-theme
 
 if (!empty($fromtype)) {
 	print dol_get_fiche_head($head, 'envelopeList', $langs->trans("Envelope"), -1, $objectLinked->picto);
-	dol_banner_tab($objectLinked, 'ref', $linkback, 1, 'ref', 'ref', $morehtmlref);
+	dol_banner_tab($objectLinked, 'ref', '', 1, 'ref', 'ref');
 }
 
 if ($fromid) {
@@ -443,6 +455,10 @@ foreach ($search as $key => $val) {
 }
 if ($optioncss != '') {
 	$param .= '&optioncss='.urlencode($optioncss);
+}
+// Sorting and paging links stay on the envelopes of the linked object
+if (!empty($fromtype)) {
+	$param .= '&fromtype='.urlencode($fromtype).'&fromid='.((int) $fromid);
 }
 // Add $param from extra fields
 include DOL_DOCUMENT_ROOT.'/core/tpl/extrafields_list_search_param.tpl.php';
@@ -477,6 +493,11 @@ print '<input type="hidden" name="sortfield" value="'.$sortfield.'">';
 print '<input type="hidden" name="sortorder" value="'.$sortorder.'">';
 print '<input type="hidden" name="page" value="'.$page.'">';
 print '<input type="hidden" name="contextpage" value="'.$contextpage.'">';
+// The search form stays on the envelopes of the linked object too
+if (!empty($fromtype)) {
+	print '<input type="hidden" name="fromtype" value="'.dol_escape_htmltag($fromtype).'">';
+	print '<input type="hidden" name="fromid" value="'.((int) $fromid).'">';
+}
 
 $fromurl = '';
 if (!empty($fromtype)) {

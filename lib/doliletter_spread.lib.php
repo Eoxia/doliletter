@@ -226,6 +226,57 @@ function doliletter_spread_get_file_icon(string $extension): string
 }
 
 /**
+ * Address of the YouTube player of a link of the spread: the public page plays the video in the page
+ * instead of offering a bare link to it.
+ *
+ * Every shape a video is shared under is recognised: the watch page (www, m, music), the share button
+ * (youtu.be), Shorts, lives and an address already meant for embedding. A start time (t= or start=, in
+ * seconds or as 1h2m3s) is kept.
+ *
+ * @param  string $url Address of the link
+ * @return string      Address of the embedded player, empty when the link is not a YouTube video
+ */
+function doliletter_spread_get_youtube_embed_url(string $url): string
+{
+    $url = trim($url);
+    if (!preg_match('~^[a-z][a-z0-9+.-]*://~i', $url)) {
+        $url = 'https://' . ltrim($url, '/');
+    }
+
+    $urlParts = parse_url($url);
+    if (empty($urlParts['host'])) {
+        return '';
+    }
+
+    $host = preg_replace('/^(www|m|music)\./', '', strtolower($urlParts['host']));
+    $path = explode('/', trim($urlParts['path'] ?? '', '/'));
+    parse_str($urlParts['query'] ?? '', $query);
+
+    $videoId = '';
+    if ($host == 'youtu.be') {
+        $videoId = $path[0];
+    } elseif (in_array($host, ['youtube.com', 'youtube-nocookie.com'])) {
+        if ($path[0] == 'watch') {
+            $videoId = $query['v'] ?? '';
+        } elseif (in_array($path[0], ['embed', 'shorts', 'live', 'v']) && isset($path[1])) {
+            $videoId = $path[1];
+        }
+    }
+    if (!is_string($videoId) || !preg_match('/^[A-Za-z0-9_-]{11}$/', $videoId)) {
+        return '';
+    }
+
+    // Link shared from a given moment of the video: 90, 90s or 1m30s
+    $start = 0;
+    $time  = $query['t'] ?? ($query['start'] ?? '');
+    if (is_string($time) && preg_match('/^(?:(\d+)h)?(?:(\d+)m)?(?:(\d+)s?)?$/', $time, $timeParts)) {
+        $start = (int) ($timeParts[1] ?? 0) * 3600 + (int) ($timeParts[2] ?? 0) * 60 + (int) ($timeParts[3] ?? 0);
+    }
+
+    return 'https://www.youtube.com/embed/' . $videoId . ($start > 0 ? '?start=' . $start : '');
+}
+
+/**
  * Absolute path of the file of an ECM index entry.
  *
  * @param  EcmFilesLine $ecmFile ECM index entry: its filepath is relative to DOL_DATA_ROOT, entity included
