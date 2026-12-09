@@ -92,6 +92,7 @@ Content = Contenu
 SendLetter = Envoyer courrier
 AlreadySigned = Le courrier a déjà été signé
 MustBeSignedBeforeSending = Ce courrier doit être signé et verrouillé avant d'être envoyé
+NoEmailForReceiverSendByLetter = Ni le contact ni le tiers n'ont d'adresse e-mail : envoyez ce courrier par la poste
 receivers = Destinataires
 EnvelopeSendbyLetterTrigger = Envoi Postal
 EnvelopeCreateTrigger = Création d'un courrier
@@ -281,7 +282,7 @@ SpreadDocumentDownloadHelp      = Proposé en téléchargement sur la page de di
 SpreadDocumentRead              = À lire
 SpreadDocumentReadHelp          = Affiché en entier sur la page de diffusion, à lire avant de signer
 SpreadDocumentLink              = En lien
-SpreadDocumentLinkHelp          = Proposé en lien sur la page de diffusion
+SpreadDocumentLinkHelp          = Proposé en lien sur la page de diffusion ; une vidéo YouTube s'y lit directement
 SpreadDocumentModeSaved         = Document de la diffusion mis à jour
 ErrorSpreadDocumentMode         = Ce document n'a pas pu être mis à jour
 ErrorSpreadDocumentTooLarge     = Fichier trop volumineux : la taille maximale autorisée pour un envoi est de %s
@@ -291,6 +292,7 @@ SpreadFileKindSheet             = Tableur
 SpreadFileKindSlides            = Présentation
 SpreadFileKindArchive           = Archive
 SpreadFileKindOther             = Fichier
+SpreadReadDocument              = Lire le document
 
 # Signataires de la diffusion
 SpreadSignatoriesTitle          = Signataires de la diffusion
