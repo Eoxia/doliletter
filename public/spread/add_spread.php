@@ -48,7 +48,7 @@ if (file_exists('../../../saturne/saturne.main.inc.php')) {
 } elseif (file_exists('../../../saturne.main.inc.php')) {
     require_once __DIR__ . '/../../../../saturne/saturne.main.inc.php';
 } else {
-    die('Include of saturne main fails');
+    die('Include of saturne main fails: install Saturne next to this module (same parent folder, usually custom/; if this module is a symbolic link, next to its target)');
 }
 
 // A visitor of this page is not logged in, so the session lacks the timezone of their browser that the login
@@ -909,6 +909,7 @@ if ($action == 'send_email') {
         $substitutionarray['__REF__']                   = $objectsMetadata[$objectType]['object']->ref;
         $signatoryLink                                  = dol_buildpath('/doliletter/public/spread/add_spread.php', 3) . '?sign=' . $signatory->signature_url . '&id=' . $objectsMetadata[$objectType]['object']->id . '&object_type=' . $objectType;
         $substitutionarray['__SATURNE_SIGNATORY_URL__'] = '<a href=' . $signatoryLink . ' target="_blank">' . $langs->transnoentities('SignatureEmailURL') . '</a>';
+        $parameters                                     = ['mode' => 'formemail'];
         complete_substitutions_array($substitutionarray, $langs, $objectsMetadata[$objectType]['object'], $parameters);
 
         $result  = $saturneMail->fetch(getDolGlobalInt('DOLILETTER_EMAIL_TEMPLATE_SPREAD'));
@@ -1015,6 +1016,11 @@ $linkedLinksFavorite = array_filter($linkedLinks, function ($linkedItem) {
 $linkedLinks = array_filter($linkedLinks, function ($linkedItem) {
     return $linkedItem->array_options['options_favorite'] != 1;
 });
+// A YouTube link offered as a link is played in the page too, in a smaller player than a featured one
+$linkedVideos = array_filter($linkedLinks, function ($linkedItem) {
+    return doliletter_spread_get_youtube_embed_url((string) $linkedItem->url) !== '';
+});
+$linkedLinks = array_diff_key($linkedLinks, $linkedVideos);
 
 
 $signSignatory     = null;

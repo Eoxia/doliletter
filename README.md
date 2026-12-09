@@ -2,9 +2,9 @@
 
 ## Informations
 
-Version du module: 23.3.2
+Version du module: 23.4.0
 
-Dernière mise à jour: 24/11/2026
+Dernière mise à jour: 09/12/2026
 
 Prérequis:
 * PHP min version 7.4

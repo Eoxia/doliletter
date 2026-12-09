@@ -309,10 +309,10 @@ if (empty($reshook)) {
 
 		$extintervenant_id  = $object->fk_contact;
 
-		//Check email of intervenants
-		$contact->fetch($extintervenant_id);
-		if (!dol_strlen($contact->email)) {
-			setEventMessages($langs->trans('ErrorNoEmailForExtIntervenant', $langs->transnoentitiesnoconv('ExtIntervenant')), null, 'errors');
+		// The receiver needs no email address: the letter can go by post, only the sending by email
+		// needs one. An envelope without a contact has no receiver to be locked for
+		if ($contact->fetch($extintervenant_id) <= 0) {
+			setEventMessages($langs->trans('ErrorFieldRequired', $langs->transnoentitiesnoconv('Contact')), null, 'errors');
 			$error++;
 		}
 
@@ -1486,7 +1486,12 @@ if ($object->id > 0 && (empty($action) || ($action != 'edit' && $action != 'conf
 			print ($object->status == 0 ?  $button_edit : ($object->status == 1 ? $button_edit_with_confirm : $button_edit_disabled));
 			print '<a class="'. ($object->status == 0 ? 'butAction" id="actionButtonSign" href="' . dol_buildpath('/doliletter/envelope_signature.php', 1) . '?id='.$object->id.'&mode=init&token='.newToken().'"' : 'butActionRefused classfortooltip" title="'. $langs->trans('AlreadySigned').'"')  .' >' . $langs->trans("Sign") . '</a>' . "\n";
 			print '<span class="' . ($object->status == 1 ? 'butAction"  id="actionButtonLock"' : 'butActionRefused classfortooltip" title="' . dol_escape_htmltag($langs->trans("EnvelopeMustBeSigned")) . '"') . '>' . $langs->trans("Lock") . '</span>';
-			print '<a class="'. ($object->status == 2 || $object->status == 4 ? 'butAction" id="actionButtonSendMail" href="' . $_SERVER["PHP_SELF"].'?id='.$object->id.'&action=presend&mode=init&model='.$modelselected.'&token='.newToken().'"'  : 'butActionRefused classfortooltip" title="'. $langs->trans('MustBeSignedBeforeSending').'"') . ' >' . $langs->trans("SendMail") . '</a>' . "\n";
+			// Sending by email needs an address: with none for the contact nor for the third party, the letter goes by post
+			if (($object->status == 2 || $object->status == 4) && !dol_strlen($contact->email) && !dol_strlen($thirdparty->email)) {
+				print '<a class="butActionRefused classfortooltip" title="' . dol_escape_htmltag($langs->trans('NoEmailForReceiverSendByLetter')) . '">' . $langs->trans('SendMail') . '</a>' . "\n";
+			} else {
+				print '<a class="'. ($object->status == 2 || $object->status == 4 ? 'butAction" id="actionButtonSendMail" href="' . $_SERVER["PHP_SELF"].'?id='.$object->id.'&action=presend&mode=init&model='.$modelselected.'&token='.newToken().'"'  : 'butActionRefused classfortooltip" title="'. $langs->trans('MustBeSignedBeforeSending').'"') . ' >' . $langs->trans("SendMail") . '</a>' . "\n";
+			}
 			print '<a class="'. ($object->status == 2 ? 'butAction" id="actionButtonSendLetter" href="' . $_SERVER["PHP_SELF"].'?id='.$object->id.'&action=letterpresend&mode=init&model='.$modelselected.'&token='.newToken().'"' : 'butActionRefused classfortooltip" title="'. $langs->trans('MustBeSignedBeforeSending').'"').' >' . $langs->trans("SendLetter") . '</a>' . "\n";
 			print '<a class="'. ($object->status == 3 ? 'butAction" id="actionSendingProof" href="' . $_SERVER["PHP_SELF"].'?id='.$object->id.'&action=uploadSendingProof&token='.newToken() : 'butActionRefused classfortooltip" title="'. $langs->trans('MustBeSentBeforeSendingProof').'"').'">' . $langs->trans("UploadSendingProof") . '</a>' . "\n";
 			print '<a class="'. ($object->status == 3 ? 'butAction" id="actionButtonUploadReceiptAcknowledgement" href="' . $_SERVER["PHP_SELF"].'?id='.$object->id.'&action=uploadAcknowledgementReceipt&token='.newToken() : 'butActionRefused classfortooltip" title="'. $langs->trans('MustBeSentBeforeAcknowledgementReceipt').'"').'">' . $langs->trans("UploadAcknowledgementReceipt") . '</a>' . "\n";
@@ -1894,16 +1899,11 @@ if ($object->id > 0 && (empty($action) || ($action != 'edit' && $action != 'conf
 			$relativepath = $objref.'/'.$objref.'.pdf';
 			$filedir = $conf->doliletter->dir_output.'/'.$object->element.'/'.$objref;
 			$generated_files = dol_dir_list($filedir.'/', 'files');
-			$document_generated = 0;
-			foreach ($generated_files as $generated_file) {
-				if (!preg_match('/specimen/', $generated_file['name'])) {
-					$document_generated += 1;
-				}
-			}
 			$urlsource = $_SERVER["PHP_SELF"]."?id=".$object->id;
-			$genallowed = $user->rights->doliletter->envelope->read; // If you can read, you can build the PDF to read content
-			$delallowed = $user->rights->doliletter->envelope->write; // If you can create/edit, you can remove a file on card
-			print dolilettershowdocuments('doliletter:Envelope', $object->element.'/'.$objref, $filedir, $urlsource, $object->status >= 5 ? 0 : $genallowed, 0, $conf->global->DOLILETTER_ENVELOPE_ADDON_PDF, 1, 0, 0, $langs->trans('Envelope'), 0, '', '', '', $langs->defaultlang, $object->status < 3 ? ( $document_generated > 0 ? 0 : 1) : 0, $document_generated > 0 ? $langs->trans('DocumentHasAlreadyBeenGenerated') : $langs->trans('EnvelopeMustBeLockedToGenerateDocument'));
+			$genallowed = $user->hasRight('doliletter', 'envelope', 'read'); // If you can read, you can build the PDF to read content
+			$delallowed = $user->hasRight('doliletter', 'envelope', 'write'); // If you can create/edit, you can remove a file on card
+			// The letter can be generated at every status: unsigned specimen before the lock, signed letter after, same content
+			print dolilettershowdocuments('doliletter:Envelope', $object->element.'/'.$objref, $filedir, $urlsource, $genallowed, 0, $conf->global->DOLILETTER_ENVELOPE_ADDON_PDF, 1, 0, '', $langs->trans('Envelope'));
 		}
 
 		if ($object->status == 3 || $object->status == 6) {

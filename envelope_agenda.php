@@ -112,11 +112,11 @@ if ($id > 0 || !empty($ref)) {
 	$upload_dir = $conf->doliletter->multidir_output[$object->entity]."/".$object->id;
 }
 
-$permissiontoread = $user->rights->doliletter->envelope->read;
-$permissiontoadd = $user->rights->doliletter->envelope->write; // Used by the include of actions_addupdatedelete.inc.php and actions_lineupdown.inc.php
-$permissiontodelete = $user->rights->doliletter->envelope->delete || ($permissiontoadd && isset($object->status));
-$permissionnote = $user->rights->doliletter->envelope->write; // Used by the include of actions_setnotes.inc.php
-$permissiondellink = $user->rights->doliletter->envelope->write; // Used by the include of actions_dellink.inc.php
+$permissiontoread = $user->hasRight('doliletter', 'envelope', 'read');
+$permissiontoadd = $user->hasRight('doliletter', 'envelope', 'write'); // Used by the include of actions_addupdatedelete.inc.php and actions_lineupdown.inc.php
+$permissiontodelete = $user->hasRight('doliletter', 'envelope', 'delete') || ($permissiontoadd && isset($object->status));
+$permissionnote = $user->hasRight('doliletter', 'envelope', 'write'); // Used by the include of actions_setnotes.inc.php
+$permissiondellink = $user->hasRight('doliletter', 'envelope', 'write'); // Used by the include of actions_dellink.inc.php
 $upload_dir = $conf->doliletter->multidir_output[$conf->entity];
 
 // Security check (enable the most restrictive one)
