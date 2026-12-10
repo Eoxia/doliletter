@@ -1,0 +1,441 @@
+# Copyright (C) 2021 SuperAdmin
+#
+# This program is free software: you can redistribute it and/or modify
+# it under the terms of the GNU General Public License as published by
+# the Free Software Foundation, either version 3 of the License, or
+# (at your option) any later version.
+#
+# This program is distributed in the hope that it will be useful,
+# but WITHOUT ANY WARRANTY; without even the implied warranty of
+# MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+# GNU General Public License for more details.
+#
+# You should have received a copy of the GNU General Public License
+# along with this program.  If not, see <https://www.gnu.org/licenses/>.
+
+#
+# Generic
+#
+
+# Module label 'ModuleDoliLetterName'
+ModuleDoliLetterName = DoliLetter
+# Module description 'ModuleDoliLetterDesc'
+
+#
+# Admin page
+#
+DoliLetterSetup = DoliLetter-Einstellungen
+Settings = Einstellungen
+
+#
+# Keys that only existed in fr_FR (until #649)
+#
+DoliLetterDescription = Briefe zu den verschiedenen Dolibarr-Objekten
+DoliLetterDescriptionLong = Briefe zu den verschiedenen Dolibarr-Objekten
+EmailConfig = E-Mail-Einstellungen
+ConfigEmailSpread = E-Mail-Vorlage für Verteilungen
+ConfigEmailSpreadDescription = E-Mail-Vorlage, die beim Verteilen eines Dokuments verwendet wird
+SpreadConfig = Einstellungen der Verteilung
+ConfigSpreadQuickSign = Schnellunterschrift
+ConfigSpreadQuickSignDescription = Benutzer können Verteilungen schnell unterschreiben, indem sie ihre E-Mail-Adresse eingeben
+DoliLetterArea = Willkommen im Modul DoliLetter
+DoliLetterIndex = DoliLetter
+DoliLetterCreate = Neuer Brief
+DoliLetterList = Liste
+DoliletterConfig = Moduleinstellungen
+SelectUser = Benutzer auswählen
+AddUser = Benutzer anlegen
+Create = Anlegen
+GoBackToCard = Zurück zur Karte
+PublicInterfaceConfig = Einstellungen der öffentlichen Oberfläche
+PublicInterface = Öffentliche Oberfläche
+EnablePublicInterface = Öffentliche Oberfläche aktivieren
+WithKindRegards = Mit freundlichen Grüßen
+LinkedDocument = Verknüpftes Dokument
+NumberOfPersons = Anzahl Personen
+Envelope = Brief
+Envelopes = Briefe
+NewEnvelope = Neuer Brief
+ModifyEnvelope = Brief bearbeiten
+ListEnvelopes = Liste der Briefe
+Receivers = Empfänger
+LetterCode = Sendungsnummer
+AdministrativeService = Verwaltung
+EnvelopeContent = Anbei erhalten Sie die Unterlagen zu Ihrem Vorgang. Bitte bestätigen Sie den Empfang mit Ihrer digitalen Unterschrift über diesen Link: __SIGNATURE_LINK__ <b> %s </b>
+Lock = Sperren
+ProjectLinked = Verknüpftes Projekt
+Society = Drittpartei
+Sender = Absender
+SenderService = Versandart
+PublicNote = Notiz (öffentlich)
+PrivateNote = Notiz (privat)
+Content = Inhalt
+SendLetter = Brief versenden
+AlreadySigned = Der Brief wurde bereits unterschrieben
+MustBeSignedBeforeSending = Dieser Brief muss vor dem Versand unterschrieben und gesperrt werden
+NoEmailForReceiverSendByLetter = Weder der Kontakt noch die Drittpartei hat eine E-Mail-Adresse: Versenden Sie diesen Brief per Post
+receivers = Empfänger
+EnvelopeSendbyLetterTrigger = Per Post versendet
+EnvelopeCreateTrigger = Brief angelegt
+EnvelopeModifyTrigger = Brief geändert
+EnvelopeSendbyMailTrigger = Per E-Mail versendet
+EnvelopeSignTrigger = Brief unterschrieben
+EnvelopeSignature = Unterschrift
+EnvelopeLockTrigger = Brief gesperrt
+EnvelopeSendingProofTrigger = Einlieferungsbeleg hinzugefügt
+EnvelopeAcknowledgementReceiptTrigger = Empfangsbestätigung hinzugefügt
+SpreadAddUserTrigger = Benutzer hinzugefügt
+SpreadAddUserTriggerContent = %s wurde der Verteilung hinzugefügt
+SpreadChangeUserTrigger = Benutzer ersetzt
+SpreadChangeUserTriggerContent = %s wurde in der Verteilung durch %s ersetzt
+Sending = Versand
+Sign = Unterschreiben
+Signatursender = Unterzeichner
+Objects = Verknüpfte Objekte
+EnvelopeList = Liste der Briefe
+EnvelopeCreate = Brief anlegen
+EnvelopeMustBeSigned = Der Brief muss unterschrieben werden
+LockEnvelope = Brief sperren
+ConfirmLockEnvelope = Brief sperren?
+SentByLetter = Per Post versendet
+SentByMail = Per E-Mail versendet
+EnvelopeMustBeLockedToGenerateDocument = <b>Der Brief muss gesperrt sein, um das Dokument zu erzeugen.</b>
+UploadAcknowledgementReceipt = Empfangsbestätigung
+AcknowledgementReceipt = Empfangsbestätigung
+ReceivedAndSigned = Empfangen und unterschrieben
+ReceivedAndSignedByMail = Per E-Mail empfangen und unterschrieben
+ReceivedAndSignedByLetter = Per Post empfangen und unterschrieben
+AddAttendantMessage = Der Empfänger wurde gespeichert:
+MustBeSentBeforeAcknowledgementReceipt = <b> Der Brief muss versendet worden sein, </b> bevor diese Funktion genutzt werden kann
+CantEditAlreadySigned = Der Brief wurde bereits unterschrieben
+EditEnvelope = Brief bearbeiten
+SendingProof = Einlieferungsbeleg
+Send = Senden
+Locked = Gesperrt
+EnvelopeLabel = Briefversand
+EnvelopeSubject = Briefversand
+RegisteredMail = Einschreiben
+RegisteredMailCode = Sendungsnummer
+ReOpenEnvelope = Brief wieder öffnen
+ConfirmReOpenEnvelope = Möchten Sie den Brief wirklich wieder öffnen? <br> Danach können Sie ihn bearbeiten, aber <b>die Unterschrift des Dokuments geht verloren</b>.
+EnvelopeSendbyMailTriggerContent = Der Brief wurde am %2$s von %3$s per E-Mail an %1$s versendet
+EnvelopeSendbyLetterTriggerContent = Der Brief wurde am %2$s von %3$s per Post an %1$s versendet
+SendingProofTextLetter = Nachfolgend finden Sie den Einlieferungsbeleg des per Post versendeten Briefs %s.
+UploadSendingProof = Einlieferungsbeleg
+ConfirmCloneEnvelope = Möchten Sie den Brief <b> %s </b> wirklich duplizieren?
+CloneEnvelope = Brief duplizieren
+ConfirmUploadAcknowledgementReceipt = Möchten Sie diese Empfangsbestätigung wirklich senden? Der Status des Briefs wird <b> „Per Post empfangen und unterschrieben“ </b>
+ConfirmUploadSendingProof = Möchten Sie diesen Einlieferungsbeleg wirklich senden?
+LinkedFiles = Verknüpfte Dateien
+SendingLinkedFiles = Dem Versand beigefügte Dateien
+NoFileLinked = Keine Datei verknüpft, bitte eine Datei anhängen
+LockDescription = Verfasst am: %s - Unterschrieben am: %s - <b> Zum Sperren klicken </b> <br>  <b> Nach dem Sperren kann der Brief nicht mehr bearbeitet werden </b>
+ValidateSendingProof = Einlieferungsbeleg bestätigen
+YouMustHaveUploadedASendingProof = Bitte zuerst einen Einlieferungsbeleg anhängen, um ihn zu senden
+SendingProofGenerated = Der Einlieferungsbeleg wurde erzeugt
+YouMustHaveUploadedAnAcknowledgementReceipt = Bitte zuerst eine Empfangsbestätigung anhängen, um sie zu senden
+AcknowledgementReceiptGenerated = Die Empfangsbestätigung wurde erzeugt
+ValidateAcknowledgementReceipt = Empfangsbestätigung bestätigen
+GoToSignaturePage = Zur Unterschriftsseite
+UploadAFileFirst = Fügen Sie eine Datei hinzu, um sie senden zu können
+TrackingNumberPhoto = Foto der Sendungsnummer
+TrackingNumber = Sendungsnummer
+Signed = Unterschrieben
+SignatureSender = Unterschrift des Absenders
+Role = Rolle
+SignatureLink = Unterschriftslink
+SendMailDate = Versanddatum der Unterschrifts-E-Mail
+SignatureDate = Datum der Unterschrift
+ActionsSignature = Aktionen
+The = am
+AcknowledgementReceiptSigned = Die Empfangsbestätigung des Dokuments %s wurde erfolgreich unterschrieben
+DocumentName = Dokumentname
+YourEnvelope = Ihr Brief:
+YourAcknowledgementReceipt = Ihre Empfangsbestätigung:
+AcknowledgementReceiptTextLetter = Nachfolgend finden Sie die Empfangsbestätigung des per Post empfangenen Briefs %s.
+AcknowledgementReceiptTextMail = Ich, %s, habe das Dokument %s am %s per E-Mail erhalten.
+TrackingNumberTextLetter = Nachfolgend die Sendungsnummer des Briefs %s: %s
+DocumentHasAlreadyBeenGenerated = Das Dokument wurde bereits erzeugt
+CompleteName = Vollständiger Name
+ValidatePendingSignature = Freigegeben (Unterschrift ausstehend)
+ShowDocument = Dokument anzeigen
+Receiver = Empfänger
+SignatureReceiver = Unterschrift des Empfängers
+Erase = Löschen
+PublicInterfaceDocuments = Dokumente auf der öffentlichen Oberfläche
+ShowDocumentsOnPublicInterface = Herunterladen der Dokumente über die öffentliche Oberfläche erlauben
+DeleteSignatureAfterReception = Öffentlichen Download nach Empfang entfernen
+DeleteSignatureAfterReceptionText = Deaktiviert das Herunterladen der Dokumente über die öffentliche Oberfläche, sobald die Empfangsbestätigung erzeugt wurde
+EnvelopeRecipientSignTrigger = Empfangsbestätigung des Briefs
+DocumentHasBeenSignedBy = Das Dokument wurde von %s unterschrieben
+ReceivedDocumentSignedSha = MD5-Prüfsumme des empfangenen Briefs: %s
+SentDocumentSignedSha = MD5-Prüfsumme des versendeten Briefs: %s
+ReceivedDocumentShaNotAvailable = MD5-Prüfsumme des empfangenen Briefs: nicht verfügbar, in den Dokumenten des Briefs gibt es keinen erzeugten Brief
+SentDocumentShaNotAvailable = MD5-Prüfsumme des versendeten Briefs: nicht verfügbar, in den Dokumenten des Briefs gibt es keinen erzeugten Brief
+SpreadList = Liste der Verteilungen
+AccessPublicInterface = Öffentliche Oberfläche öffnen
+AddLine = Zeile hinzufügen
+signinsheet.odt = Teilnehmerliste
+ThereIsNoSignatoryError = Ihre Verteilung enthält niemanden, das Dokument kann nicht erzeugt werden
+Spread = Verteilung
+Recipients = Empfänger
+SignedOn = Unterschrieben am
+UserSignatureList = Liste der Benutzer und Unterschriften
+3LastSpreadList = Letzte 3 Verteilungen
+NuberOfSpreads = Anzahl Verteilungen
+NuberOfPersonsSpreaded = Anzahl betroffener Personen
+ManageUserSpread = Benutzer der Verteilung verwalten
+ShowSpreadSignature = Unterschriften in der Verteilung anzeigen
+ShowSpreadSignatureDescription = Anzeige der Unterschriften auf der Verteilungsseite erlauben
+ObjectType = Objekttyp
+Doliletter_attendance_sheetList = Liste der Verteilungen
+Doliletter_attendance_sheet = Verteilung
+SignatureValidatedSuccessfully = Unterschrift bestätigt
+ErrorSignatureNotSaved = Die Unterschrift wurde nicht gespeichert: Seite neu laden und erneut unterschreiben. Wenn der Fehler bleibt, wenden Sie sich an Ihren Administrator.
+DocumentTemplateSigninSheetDocument = Vorlage Teilnehmerliste
+DocumentTemplateFE_Doliletter = FE_Doliletter
+DocModelFE_DoliletterDesc = Die Standard-Teilnehmerliste im PDF-Format
+ConfigSpreadExtFields = Felder für externe Unterzeichner
+ConfigSpreadExtFieldsDesc = Legen Sie fest, welche Felder externen Unterzeichnern angezeigt werden und welche Pflicht sind.
+ConfigSpreadExtFieldFirstname = Vorname
+ConfigSpreadExtFieldLastname = Nachname
+ConfigSpreadExtFieldEmail = E-Mail
+ConfigSpreadExtFieldPhone = Telefon
+ConfigSpreadExtVisible = Sichtbar
+ConfigSpreadExtMandatory = Pflicht
+
+
+#
+# About page
+#
+About = Über
+DoliLetterAbout = Über DoliLetter
+
+#
+# Sample page
+#
+
+#
+# Sample widget
+#
+
+ErrorInvalidSignatureLink = Dieser Unterschriftslink ist nicht mehr gültig oder abgelaufen.
+ErrorNotAllowed = Aktion nicht erlaubt
+ErrorSendingEmail = Die E-Mail konnte nicht gesendet werden.
+ErrorMailSendingDisabled = Es wurde keine E-Mail gesendet: Der Versand ist in den E-Mail-Einstellungen abgeschaltet („%s“).
+ExtIntervenant = externen Teilnehmer
+ErrorNoEmailForExtIntervenant = Keine E-Mail-Adresse für einen %s: Der Unterschriftslink wird per E-Mail versendet.
+ErrorUserNotFound = Benutzer nicht gefunden, bitte wenden Sie sich an Ihren Administrator.
+PleaseEnterValidEmail = Bitte eine gültige E-Mail-Adresse eingeben
+EmailSentSuccessfully = E-Mail erfolgreich gesendet
+
+#
+# Spread
+#
+ValidateSignature = Unterschrift bestätigen
+EnterNotePublicHere = Öffentliche Notiz hier eingeben
+QuickSignature = Schnellunterschrift
+SpreadQuickSignatureInfo = Geben Sie Ihre E-Mail-Adresse ein, um einen Unterschriftslink zu erhalten
+ConnectForMoreInfo = <a href="%s">Anmelden</a> für weitere Informationen
+EmailSpreadLabel = DOLILETTER_Spread
+# Displayed label of the template: the code above is the one written to the database on activation
+DOLILETTER_Spread = Dokumentverteilung
+EmailSpreadTopic = [__[MAIN_INFO_SOCIETE_NOM]__] Unterschrift __OBJECT_ELEMENT__ __REF__
+EmailSpreadContent = Hallo,<br />unten finden Sie den Unterschriftslink für das verteilte Dokument.<br />__SATURNE_SIGNATORY_URL__
+
+# Situated error messages: code, subject, script and line, then the raw reason, so that a user
+# report is enough to find the failure point without reproducing the problem
+ErrorSpreadContext = [%s] %s — %s: %s
+ErrorSpreadSubjectRegister = Anmeldung zur Verteilung
+ErrorSpreadSubjectCertification = Erfassung der Pflichtdokumente
+ErrorSpreadSubjectRiskAck = Kenntnisnahme der Risiken
+ErrorSpreadSubjectQuickSign = Anfrage Schnellunterschrift
+ErrorSpreadSubjectEmail = Versand des Unterschriftslinks
+ErrorSpreadMailNotConfigured = der E-Mail-Versand ist in diesem Dolibarr nicht eingerichtet
+
+# Back to the application: icon-only buttons, these labels are the tooltips
+SpreadBackToDolibarr = Zurück zu Dolibarr
+SpreadEditPlan = Plan bearbeiten
+
+# Diffusion and documents tabs: public page and diffused documents
+SpreadCopyPublicLink = Link kopieren
+SpreadOpenPublicPage = Verteilungsseite öffnen
+SpreadDocuments = Dokumente der Verteilung
+SpreadDocumentsHelp = Legen Sie für jedes Dokument fest, was die Personen der Verteilung sehen. „Zum Lesen“ zeigt es vor der Unterschrift vollständig auf der Seite an.
+SpreadDocument = Dokument
+SpreadDocumentAdd = Dokument hinzufügen
+SpreadDocumentOnPublicPage = Auf der Verteilungsseite
+SpreadNoDocument = Noch kein Dokument: Fügen Sie das Dokument hinzu, das vor der Unterschrift gelesen werden muss.
+SpreadDocumentGenerated = Erzeugt
+SpreadDocumentHidden = Ausgeblendet
+SpreadDocumentHiddenHelp = Nicht auf der Verteilungsseite: Der öffentliche Link wird entfernt
+SpreadDocumentDownload = Zum Herunterladen
+SpreadDocumentDownloadHelp = Wird auf der Verteilungsseite zum Herunterladen angeboten
+SpreadDocumentRead = Zum Lesen
+SpreadDocumentReadHelp = Wird auf der Verteilungsseite vollständig angezeigt und vor der Unterschrift gelesen
+SpreadDocumentLink = Als Link
+SpreadDocumentLinkHelp = Wird auf der Verteilungsseite als Link angeboten
+SpreadDocumentModeSaved = Dokument der Verteilung aktualisiert
+ErrorSpreadDocumentMode = Dieses Dokument konnte nicht aktualisiert werden
+ErrorSpreadDocumentTooLarge = Datei zu groß: Die maximal erlaubte Größe für einen Upload ist %s
+SpreadFileKindPdf = PDF-Dokument
+SpreadFileKindText = Textdokument
+SpreadFileKindSheet = Tabelle
+SpreadFileKindSlides = Präsentation
+SpreadFileKindArchive = Archiv
+SpreadFileKindOther = Datei
+SpreadReadDocument = Dokument lesen
+
+# Spread signatories
+SpreadSignatoriesTitle = Unterzeichner der Verteilung
+SpreadSignatoriesCount = %s von %s Unterschrift(en)
+SpreadNoSignatoryYet = Dieser Verteilung ist noch niemand beigetreten.
+SpreadSignatoryPending = Unterschrift ausstehend
+SpreadSignatoryDetails = Dokumente und Antworten
+SpreadSignatoryBlocksRead = %s zur Kenntnis genommen: %s von %s
+SpreadSignatoryNoDetails = Für diese Person gibt es nichts anzuzeigen
+SpreadCertProvided = Vorgelegt
+SpreadCertNotProvided = Nicht vorgelegt
+SpreadSigninSheetDownload = Teilnehmerliste (PDF)
+SpreadSigninSheetDownloadHelp = Teilnehmerliste mit allen bisherigen Unterschriften herunterladen
+ErrorSpreadSigninSheetNotGenerated = Die Teilnehmerliste konnte nicht erzeugt werden
+ErrorSpreadSignatoryIdentityMissing = Bitte mindestens ein Feld ausfüllen, um die Person zu identifizieren
+ErrorSpreadBadPhone = Ungültige Telefonnummer: 8 bis 15 Ziffern, optional mit + am Anfang, getrennt durch Leerzeichen, Punkte oder Bindestriche
+SpreadSignatorySignedVersion = Version des unterschriebenen Dokuments: %s
+SpreadDocumentMissingAtSignature = Geplantes Dokument fehlte zum Zeitpunkt der Unterschrift: %s
+SpreadDocumentsMissingAtSignature = Geplante Dokumente fehlten zum Zeitpunkt der Unterschrift: %s
+
+# Attendance sheet: proof of each signature
+SigninSheetDocument = Teilnehmerliste
+SigninSheetSignedDocumentVersion = Version des unterschriebenen Dokuments
+SigninSheetSignedDocumentVersions = Versionen des unterschriebenen Dokuments
+SigninSheetVersionNumber = Version %s
+SigninSheetSignedVersion = Unterschriebenes Dokument: Version %s
+SigninSheetVersionNotRecorded = Version des unterschriebenen Dokuments: nicht erfasst (frühere Unterschrift)
+SigninSheetBlocksReadCount = %s zur Kenntnis genommen: %s
+SigninSheetRequestedDocuments = Angeforderte Dokumente: %s
+
+#
+# Public registration
+#
+ConfigSpreadPublicRegister = Freie Anmeldung
+ConfigSpreadPublicRegisterDescription = Jeder mit dem öffentlichen Link kann der Verteilung ohne Anmeldung mit Nachname, Vorname, E-Mail und Telefon beitreten
+SpreadPublicRegister = Der Verteilung beitreten
+SpreadPublicRegisterInfo = Geben Sie Ihre Daten ein, um zu Ihrer persönlichen Unterschrifts- und Dokumentseite zu gelangen.
+SpreadPublicRegisterSubmit = Anmeldung bestätigen
+SpreadPublicRegisterMissingFields = Bitte Nachname, Vorname, E-Mail und Telefon ausfüllen
+SpreadPublicRegisterIdentityMissing = Bitte mindestens ein Feld ausfüllen, um sich anzumelden
+SpreadExternalSignatory = Über den öffentlichen Link angemeldet
+
+ErrorSpreadRegisterFailed = Ihre Anmeldung konnte nicht gespeichert werden: %s
+ErrorSpreadNoAuthorForAttendanceSheet = die Verteilung hat keinen Verfasser, bitte melden Sie dies der Organisation, die Ihnen den Link geschickt hat
+ErrorSpreadUnknown = unbekannter Grund, siehe Dolibarr-Protokoll
+
+#
+# Mandatory documents
+#
+SpreadNotConcerned = Nicht betroffen
+SpreadIAmNotConcerned = Ich bin nicht betroffen
+SpreadIAmConcerned = Ich bin betroffen
+SpreadMandatoryCertificationsPending = Vor der Unterschrift vorzulegende Pflichtdokumente. Wählen Sie „Ich bin nicht betroffen“ für die, die nicht auf Sie zutreffen:
+ErrorMandatoryCertificationsMissing = Fehlende Pflichtdokumente: %s
+
+# Risk acknowledgement
+SpreadRiskPhotos = Fotos zum Risiko
+SpreadRiskAcknowledgeText = Ich habe dieses Risiko, die zu tragende Schutzausrüstung und die Fotos vor Ort zur Kenntnis genommen.
+SpreadRiskAcknowledgeButton = OK
+SpreadRiskAcknowledged = Zur Kenntnis genommen
+SpreadRiskSeeAllPhotos = Zum Bestätigen alle Fotos durchblättern
+SpreadRisksPending = Nehmen Sie vor der Unterschrift jedes Risiko zur Kenntnis. Verbleibende Risiken:
+ErrorRisksNotAcknowledged = Nicht zur Kenntnis genommene Risiken: %s
+SpreadRiskStep = Schritt %s / %s
+SpreadRecapTitle = Zusammenfassung
+SpreadRecapRisks = Ermittelte Risiken
+SpreadRecapProtections = Erforderliche Schutzausrüstung
+
+SpreadRequestedElements = Angeforderte Elemente
+CopyLink=Link kopieren
+LinkCopiedToClipboard=Link in die Zwischenablage kopiert!
+SpreadRiskMustAcknowledgeFirst = Dieser Unterzeichner muss zuerst die Risiken zur Kenntnis nehmen: noch %s.
+
+# Spreadable objects
+LinkableElements                      = Verteilbare Elemente
+LinkedObjectUsage                     = Verwendung
+LinkedObjectUsageDetail               = %d Verteilung(en)
+NoLinkedObjectUsage                   = Nicht verteilt
+DisableLinkConfirm                    = Die Verteilung für „%s“ wird deaktiviert. Der Reiter „Verteilung“ verschwindet, obwohl bereits %d Verteilung(en) existieren: Sie bleiben in der Datenbank, sind aber von der Karte aus nicht mehr erreichbar. Bestätigen?
+EnableAllLinksConfirm                 = Die Verteilung wird für alle verfügbaren Objekte aktiviert: Der Reiter „Verteilung“ erscheint auf allen ihren Karten. Bestätigen?
+DisableAllLinksConfirm                = Die Verteilung wird für alle Objekte deaktiviert: Es ist kein Reiter „Verteilung“ mehr sichtbar. Bestehende Verteilungen bleiben in der Datenbank. Bestätigen?
+CleanUnusedLinks                      = Konfiguration erneut anwenden
+CleanUnusedLinksConfirm               = Reiter und Hooks werden anhand der oben aktivierten Objekte neu aufgebaut. Bestätigen?
+LinkedObjectSyncDone                  = Synchronisierung abgeschlossen: %d Reiter, %d Hook(s)
+LinkedObjectSyncError                 = Synchronisierung der Verteilung fehlgeschlagen, keine Änderung gespeichert
+ErrorSpreadObjectTypeUnknown          = Der Objekttyp dieser Verteilung ist unbekannt, bitte melden Sie dies der Organisation, die Ihnen den Link geschickt hat
+
+# Fire permit spread - Digirisk issue #5042
+SpreadWorkTypePhotos = Fotos der Arbeiten
+SpreadWorkTypeUsedEquipment = Eingesetzte Ausrüstung
+SpreadWorkTypeAcknowledgeText = Ich habe diese Arbeiten, die zu tragende Schutzausrüstung und die Fotos vor Ort zur Kenntnis genommen.
+SpreadRecapWorkTypes = Geplante Arbeiten
+SpreadRisksToRead = Vor der Unterschrift müssen Sie die %s unten aufgeführten Risiken zur Kenntnis nehmen.
+SpreadWorkTypesToRead = Vor der Unterschrift müssen Sie die %s unten aufgeführten Arbeitsarten zur Kenntnis nehmen.
+SpreadRisksRemaining = Verbleibende Risiken:
+SpreadWorkTypesRemaining = Verbleibende Arbeiten:
+SpreadRegisteredOnObject = Sie haben sich soeben als Teilnehmer für dieses Objekt (%s) angemeldet:
+SpreadViewingObject = Sie sehen dieses Objekt (%s):
+SpreadObjectSignedTitle = %s unterschrieben!
+SpreadObjectSignedText = Der Teilnehmer hat %s unterschrieben, die Risikoanalyse zur Kenntnis genommen und alle angeforderten Elemente vorgelegt.
+SpreadSeeObject = %s ansehen
+SpreadNextStepFollowObject = %s einsehen<br>und verfolgen
+
+# Signature steps at the top of the spread: who signs, reading, validation and signature
+SpreadStepsTitle = Schritte zur Unterschrift
+SpreadStepWho = Wer unterschreibt
+SpreadStepReadPreventionPlan = Plan lesen
+SpreadStepReadFirePermit = Erlaubnisschein lesen
+SpreadStepReadDocument = Dokument lesen
+SpreadStepSign = Bestätigen + unterschreiben
+SpreadStepWhoRegister = Anmelden
+SpreadStepWhoQuickSign = Link per E-Mail erhalten
+SpreadStepWhoAdd = Unterzeichner hinzufügen
+SpreadStepWhoIncomplete = Angaben zur Person vervollständigen
+SpreadStepWhoFirst = Schließen Sie zuerst den Schritt „Wer unterschreibt“ ab: Danach öffnet sich das Lesen.
+SpreadStepDocumentsToProvide = %s Dokument(e) vorzulegen
+SpreadStepRisksRead = %s / %s Risiken gelesen
+SpreadStepRisksToRead = %s Risiken zu lesen
+SpreadStepWorkTypesRead = %s / %s Arbeitsarten gelesen
+SpreadStepWorkTypesToRead = %s Arbeitsarten zu lesen
+SpreadStepToSign = Zu unterschreiben
+SpreadStepSignedOn = Unterschrieben am %s
+
+# Public spread page: success screen, welcome of the individual link, buttons (texts once hard-coded)
+SpreadSuccessReference = Referenz
+SpreadSuccessAttendee = Teilnehmer
+SpreadSuccessStatus = Status
+SpreadDateAtHour = %s um %s
+SpreadNextStepsTitle = Nächste Schritte
+SpreadNextStepInformOthers = Die anderen<br>Teilnehmer informieren
+SpreadNextStepApplyMeasures = Die Schutzmaßnahmen<br>umsetzen
+SpreadNextStepCarryOutActions = Die Maßnahmen durchführen<br>und verfolgen
+SpreadAddNewAttendee = Neuen Teilnehmer hinzufügen
+SpreadHello = Hallo,
+SpreadYouSignedOn = Sie haben dieses Dokument am %s unterschrieben.
+SpreadValidatePendingSignatureFirst = Bitte zuerst die ausstehende Unterschrift bestätigen
+SpreadSignatoryAlreadySigned = Diese Person hat bereits unterschrieben: Ihre Unterschrift kann nicht ersetzt werden
+SpreadEmailAlreadySigned = Mit dieser E-Mail-Adresse wurde dieses Dokument bereits unterschrieben
+SpreadAddInternalSignatory = Interner Unterzeichner
+SpreadAddExternalSignatory = Externer Unterzeichner
+SpreadSendRequestedElements = Angeforderte Elemente senden
+SpreadEmailPlaceholder = ihre.email@example.com
+SpreadVideoNotSupported = Ihr Browser kann dieses Video nicht abspielen.
+
+# Back office: Diffusion tab, attendance sheet (PDF and ODT), messages of the public page (texts once hard-coded)
+SpreadSignatoryAddedOn = Hinzugefügt am
+SpreadIndividualLink = Persönlicher Link
+SpreadStatusSigned = Unterschrieben
+SpreadStatusPending = Ausstehend
+SpreadResponseTypeNotHandled = Antworttyp wird nicht unterstützt:
+SigninSheetPurpose = Zweck der Teilnehmerliste:
+SigninSheetAttendeesList = Teilnehmerliste
+SigninSheetPublicNote = Öffentliche Notiz
+SigninSheetGeneratedElectronically = Elektronisch erzeugtes Dokument
