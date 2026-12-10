@@ -698,6 +698,23 @@ function doliletter_spread_signatory_has_identity(SaturneSignature $signatory): 
 }
 
 /**
+ * People of a spread, as the public page lists them: Dolibarr users and people registered without one
+ *
+ * @param  DoliDB $db      Database handler
+ * @param  int    $sheetId ID of the attendance sheet of the spread
+ * @return SaturneSignature[]
+ */
+function doliletter_spread_get_people(DoliDB $db, int $sheetId): array
+{
+    dol_include_once('/saturne/class/saturnesignature.class.php');
+
+    $signatory   = new SaturneSignature($db, 'doliletter', 'doliletter_attendance_sheet');
+    $signatories = $signatory->fetchSignatories($sheetId, 'doliletter_attendance_sheet');
+
+    return is_array($signatories) ? array_filter($signatories, 'doliletter_spread_signatory_has_identity') : [];
+}
+
+/**
  * Whether a signature is one of the people of the spread shown.
  *
  * The signatures of every Saturne module share one table: an ID or a link alone may designate the
