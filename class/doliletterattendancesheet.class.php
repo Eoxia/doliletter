@@ -339,9 +339,9 @@ class DoliletterAttendanceSheet extends SaturneObject
         if (!is_array($signatories)) {
             $signatories = [];
         }
-        // The people of a deleted spread are still in the signature table
+        // The people of a deleted spread are still in the signature table. fetchAll() is declared as returning SaturneObject
         $signatories = array_filter($signatories, function ($signatory) use ($listOfSpreads) {
-            return isset($listOfSpreads[$signatory->fk_object]) && doliletter_spread_signatory_has_identity($signatory);
+            return $signatory instanceof SaturneSignature && isset($listOfSpreads[$signatory->fk_object]) && doliletter_spread_signatory_has_identity($signatory);
         });
 
         if (empty($dashboardConfig->graphs->LastSpreadList->hide)) {
