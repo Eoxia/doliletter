@@ -323,6 +323,7 @@ class DoliletterAttendanceSheet extends SaturneObject
         global $user, $langs;
 
         dol_include_once('/saturne/class/saturnesignature.class.php');
+        dol_include_once('/doliletter/lib/doliletter_spread.lib.php');
 
         $confName        = dol_strtoupper($this->module) . '_DASHBOARD_CONFIG';
         $dashboardConfig = property_exists($user->conf, $confName) ? json_decode($user->conf->$confName) : null;
@@ -334,13 +335,13 @@ class DoliletterAttendanceSheet extends SaturneObject
         }
 
         $signatory     = new SaturneSignature($this->db);
-        $signatories   = $signatory->fetchAll('', '', 0, 0, ['customsql' => "t.object_type = '" . $this->db->escape($this->element) . "' AND t.element_id <> 0"]);
+        $signatories   = $signatory->fetchAll('', '', 0, 0, ['customsql' => "t.object_type = '" . $this->db->escape($this->element) . "' AND t.status > 0"]);
         if (!is_array($signatories)) {
             $signatories = [];
         }
         // The people of a deleted spread are still in the signature table
         $signatories = array_filter($signatories, function ($signatory) use ($listOfSpreads) {
-            return isset($listOfSpreads[$signatory->fk_object]);
+            return isset($listOfSpreads[$signatory->fk_object]) && doliletter_spread_signatory_has_identity($signatory);
         });
 
         if (empty($dashboardConfig->graphs->LastSpreadList->hide)) {
