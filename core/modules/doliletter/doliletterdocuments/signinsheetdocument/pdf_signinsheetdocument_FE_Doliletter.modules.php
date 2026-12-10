@@ -152,7 +152,7 @@ class pdf_signinsheetdocument_FE_Doliletter extends SaturneDocumentModel
 		// Signatures Data
 		// Spread signature: it keeps the `json` column, where the proof of each signature lives
 		$signatory = new DoliletterSpreadSignature($this->db);
-		$signatories = $signatory->fetchAll('', '', 0, 0, ['customsql' => 't.object_type = "doliletter_attendance_sheet" AND t.fk_object = ' . $object->id]);
+		$signatories = $signatory->fetchAll('', '', 0, 0, ['customsql' => "t.object_type = 'doliletter_attendance_sheet' AND t.fk_object = " . ((int) $object->id)]);
 		if (!is_array($signatories)) $signatories = [];
 		// fetchAll() is declared as returning SaturneObject: keep the spread signatures it built
 		$signatories = array_filter($signatories, function ($sig) {

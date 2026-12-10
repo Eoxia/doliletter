@@ -94,15 +94,19 @@ $arrayfields    = dol_sort_array($arrayfields, 'position');
 
 $objectsMetadata  = doliletter_spread_get_objects_metadata();
 
-// // Permissions
-// $permissiontoread   = $user->hasRight($object->module, $object->element, 'read');
-// $permissiontoadd    = $user->hasRight($object->module, $object->element, 'write');
-$permissiontoadd        = 1;
-$permissiontodelete     = 1;
-// $permissiontodelete = $user->hasRight($object->module, $object->element, 'delete');
+// Diffused object, whose spread is shown
+$spreadObject = null;
+if (!empty($fromType) && isset($objectsMetadata[$fromType]['object']) && $objectsMetadata[$fromType]['object']->fetch($fromId) > 0) {
+    $spreadObject = $objectsMetadata[$fromType]['object'];
+}
+
+// Permissions : the rights of the documents tab (view/spread_documents.php)
+$permissiontoread   = $user->hasRight('doliletter', 'read') || $user->hasRight('doliletter', 'lire');
+$permissiontoadd    = $user->hasRight('doliletter', 'spread', 'write');
+$permissiontodelete = $user->hasRight('doliletter', 'spread', 'write');
 
 // Security check
-// saturne_check_access($permissiontoread, $object);
+saturne_check_access($permissiontoread && is_object($spreadObject));
 
 /*
  * Actions
@@ -132,13 +136,10 @@ if ($mode == 'pwa') {
 $title = $langs->trans('Signatories');
 saturne_header(0,'', $title, $helpUrl ?? '', '', 0, 0, [], [], '', 'mod-' . $object->module . '-' . $object->element . ' page-list bodyforlist');
 
-if (!empty($fromType) && isset($objectsMetadata[$fromType]['object'])) {
-    $objectsMetadata[$fromType]['object']->fetch($fromId);
-    $spreadTab = 'spread';
-    require __DIR__ . '/../core/tpl/spread/spread_banner.tpl.php';
+$spreadTab = 'spread';
+require __DIR__ . '/../core/tpl/spread/spread_banner.tpl.php';
 
-    $moreUrlParameters = '&fromtype=' . $fromType . '&fromid=' . $fromId . '&mode=' . $mode;
-}
+$moreUrlParameters = '&fromtype=' . $fromType . '&fromid=' . $fromId . '&mode=' . $mode;
 
 print '<div class="fichecenter">';
 
@@ -245,7 +246,7 @@ foreach ($signatories as $signatory) {
 print '</table>';
 
 print '<div class="fichehalfleft">';
-print saturne_show_documents($modulePart, $dirFiles, $fileDir, $urlSource, 1, 1, '', 1, 0, 0, 0, 0, '', '', $langs->defaultlang, 0, $object, 0, 'remove_file', !empty($signatories), $langs->trans('ThereIsNoSignatoryError'));
+print saturne_show_documents($modulePart, $dirFiles, $fileDir, $urlSource, $permissiontoadd, $permissiontodelete, '', 1, 0, 0, 0, 0, '', '', $langs->defaultlang, 0, $object, 0, 'remove_file', !empty($signatories), $langs->trans('ThereIsNoSignatoryError'));
 print '</div>';
 
 print '<div class="fichehalfright">';

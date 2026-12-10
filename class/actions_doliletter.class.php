@@ -119,17 +119,15 @@ class ActionsDoliletter
 
                 $objectsMetadata    = doliletter_spread_get_objects_metadata();
 
-                $objectsMetadata[$object->object_type]['object']->fetch($object->id);
-                $objectLabel = $objectsMetadata[$object->object_type]['object']->{$objectsMetadata[$object->object_type]['label_field']} ?? '';
-                print $objectLabel;
-
+                print dol_escape_htmltag(doliletter_spread_get_object_label($objectsMetadata, $object->object_type, (int) $object->fk_object));
             } elseif ($parameters['key'] == 'object_type') {
                 dol_include_once('/saturne/lib/saturne.lib.php');
                 dol_include_once('/doliletter/lib/doliletter_spread.lib.php');
 
                 $objectsMetadata    = doliletter_spread_get_objects_metadata();
 
-                $this->results['object_type'] = $langs->trans($objectsMetadata[$object->object_type]['langs']);
+                // The metadata of an object is missing when its module is disabled: its raw type is shown
+                $this->results['object_type'] = $langs->trans($objectsMetadata[$object->object_type]['langs'] ?? $object->object_type);
                 return 1;
             } elseif ($parameters['key'] == 'public_url') {
                 $url = dol_buildpath('/doliletter/public/spread/add_spread.php', 1) . '?id=' . $object->fk_object . '&object_type=' . $object->object_type;

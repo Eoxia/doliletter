@@ -371,6 +371,8 @@ CleanUnusedLinksConfirm               = Reiter und Hooks werden anhand der oben 
 LinkedObjectSyncDone                  = Synchronisierung abgeschlossen: %d Reiter, %d Hook(s)
 LinkedObjectSyncError                 = Synchronisierung der Verteilung fehlgeschlagen, keine Änderung gespeichert
 ErrorSpreadObjectTypeUnknown          = Der Objekttyp dieser Verteilung ist unbekannt, bitte melden Sie dies der Organisation, die Ihnen den Link geschickt hat
+ErrorSpreadDeleted                    = Diese Verteilung wurde gelöscht, wenden Sie sich an die Organisation, die Ihnen den Link geschickt hat
+SpreadDeletedWarning                  = Diese Verteilung wurde gelöscht: Ihr öffentlicher Link ist geschlossen. Um eine neue zu eröffnen, fügen Sie auf der Verteilungsseite eine Person hinzu. Die Unterschriften der alten Verteilung werden nicht übernommen.
 
 # Fire permit spread - Digirisk issue #5042
 SpreadWorkTypePhotos = Fotos der Arbeiten

@@ -148,6 +148,23 @@ if (!isset($objectsMetadata[$objectType]['object'])) {
 
 $attendanceSheet->fetch(0, '', " AND object_type = '" . $db->escape($objectType) . "' AND fk_object = " . ((int) $id));
 
+// The link of a deleted spread is closed, only a user managing the spread can open a new one by adding a person to it
+if (empty($attendanceSheet->id) && !($isLogged && $permissiontoadd) && doliletter_spread_is_deleted($objectType, (int) $id)) {
+    $conf->dol_hide_topmenu  = 1;
+    $conf->dol_hide_leftmenu = 1;
+
+    saturne_header(0, '', $langs->trans('Spread'), '', '', 0, 0, [], [], '', 'page-public-card');
+
+    // The hidden field gives the reason to the script of a page opened before the deletion, which reads it in the answers
+    print '<div class="public-card__container">';
+    print '<div class="warning">' . $langs->trans('ErrorSpreadDeleted') . '</div>';
+    print '<input type="hidden" id="error" value="' . dol_escape_htmltag($langs->transnoentities('ErrorSpreadDeleted')) . '">';
+    print '</div>';
+
+    llxFooter('', 'public');
+    exit;
+}
+
 $objectsMetadata[$objectType]['object']->fetch($id);
 $objectRef   = $objectsMetadata[$objectType]['object']->ref;
 $objectLabel = $objectsMetadata[$objectType]['object']->{$objectsMetadata[$objectType]['label_field']} ?? '';
@@ -286,7 +303,7 @@ if ($isDigiriskRiskObject) {
 $signTokenSignatoryId = 0;
 if (!empty($sign) && $attendanceSheet->id > 0) {
     $tokenSignatory = new SaturneSignature($db);
-    $tokenSignatory->fetch(0, '', ' AND t.signature_url = "' . $db->escape($sign) . '" AND t.object_type = "' . $db->escape($attendanceSheet->element) . '" AND t.fk_object = ' . ((int) $attendanceSheet->id));
+    $tokenSignatory->fetch(0, '', " AND t.signature_url = '" . $db->escape($sign) . "' AND t.object_type = '" . $db->escape($attendanceSheet->element) . "' AND t.fk_object = " . ((int) $attendanceSheet->id));
     $signTokenSignatoryId = ($tokenSignatory->id > 0) ? (int) $tokenSignatory->id : 0;
 }
 
@@ -456,7 +473,7 @@ if ($action == 'register_public_signatory') {
     // But ONLY if an email was actually provided, otherwise we'd match the first person who didn't give an email!
     $alreadyRegistered = [];
     if (!empty($email)) {
-        $alreadyRegistered = $tmpSignatory->fetchAll('', '', 1, 0, ['customsql' => 'fk_object = ' . ((int) $attendanceSheet->id) . ' AND object_type = "' . $db->escape($attendanceSheet->element) . '" AND email = "' . $db->escape($email) . '"']);
+        $alreadyRegistered = $tmpSignatory->fetchAll('', '', 1, 0, ['customsql' => 'fk_object = ' . ((int) $attendanceSheet->id) . " AND object_type = '" . $db->escape($attendanceSheet->element) . "' AND email = '" . $db->escape($email) . "'"]);
     }
     if (is_array($alreadyRegistered) && !empty($alreadyRegistered)) {
         $tmpSignatory = current($alreadyRegistered);
@@ -851,7 +868,7 @@ if ($action == 'send_quick_sign_email') {
 
     // Asked again, the link of the same signature is sent again: one signature per user, and no mail once signed
     $tmpSignatory   = new SaturneSignature($db, $moduleNameLowerCase, $attendanceSheet->element);
-    $userSignatures = $tmpSignatory->fetchAll('', '', 1, 0, ['customsql' => 'fk_object = ' . ((int) $attendanceSheet->id) . ' AND object_type = "' . $db->escape($attendanceSheet->element) . '" AND element_type = "user" AND element_id = ' . ((int) $tmpUser->id)]);
+    $userSignatures = $tmpSignatory->fetchAll('', '', 1, 0, ['customsql' => 'fk_object = ' . ((int) $attendanceSheet->id) . " AND object_type = '" . $db->escape($attendanceSheet->element) . "' AND element_type = 'user' AND element_id = " . ((int) $tmpUser->id)]);
     if (is_array($userSignatures) && !empty($userSignatures)) {
         $tmpSignatory = current($userSignatures);
         if (!empty($tmpSignatory->signature)) {
