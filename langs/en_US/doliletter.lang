@@ -371,6 +371,8 @@ CleanUnusedLinksConfirm               = Tabs and hooks are about to be rebuilt f
 LinkedObjectSyncDone                  = Synchronisation done: %d tab(s), %d hook(s)
 LinkedObjectSyncError                 = Spread synchronisation failed, no change has been saved
 ErrorSpreadObjectTypeUnknown          = The object type of this spread is unknown, report it to the company that sent you the link
+ErrorSpreadDeleted                    = This spread was deleted, contact the company that sent you the link
+SpreadDeletedWarning                  = This spread was deleted: its public link is closed. To open a new one, add a person from the spread page. The signatures of the old one will not be carried over.
 
 # Fire permit spread - Digirisk issue #5042
 SpreadWorkTypePhotos = Work photos

@@ -56,9 +56,9 @@ class DoliletterAttendanceSheet extends SaturneObject
 	public $ismultientitymanaged = 1;
 
 	/**
-	 * @var int Does object support extrafields ? 0 = No, 1 = Yes.
+	 * @var int Does object support extrafields ? 0 = No, 1 = Yes. A spread has no extrafields table: joining it made fetchAll() fail.
 	 */
-	public $isextrafieldmanaged = 1;
+	public $isextrafieldmanaged = 0;
 
     /**
      * @var string Last output from end job execution.
@@ -205,6 +205,28 @@ class DoliletterAttendanceSheet extends SaturneObject
         parent::__construct($db, $moduleNameLowerCase, $objectType);
     }
 
+    /**
+     * Load object in memory from the database
+     *
+     * The sheet of a spread is looked for by the object it diffuses, with neither ID nor ref: a deleted sheet
+     * is not found that way, or its spread would stay open to signature.
+     *
+     * @param  int|string  $id            ID object
+     * @param  string|null $ref           Ref
+     * @param  string      $moreWhere     More SQL filters (' AND ...')
+     * @param  int         $noExtraFields 0 = Default to load extrafields, 1 = No extrafields
+     * @param  int         $noLines       0 = Default to load lines, 1 = No lines
+     * @return int                        0 < if KO, 0 if not found, > 0 if OK
+     */
+    public function fetch($id, ?string $ref = '', string $moreWhere = '', int $noExtraFields = 0, int $noLines = 0): int
+    {
+        if (empty($id) && empty($ref) && dol_strlen($moreWhere) > 0) {
+            $moreWhere .= ' AND t.status > ' . self::STATUS_DELETED;
+        }
+
+        return parent::fetch($id, $ref, $moreWhere, $noExtraFields, $noLines);
+    }
+
     public function getNomUrl(int $withpicto = 0, string $option = '', int $notooltip = 0, string $morecss = '', int $save_lastsearch_value = -1, int $addLabel = 0): string
     {
         global $action, $conf, $hookmanager, $langs;
@@ -306,19 +328,23 @@ class DoliletterAttendanceSheet extends SaturneObject
         $dashboardConfig = property_exists($user->conf, $confName) ? json_decode($user->conf->$confName) : null;
         $array           = ['graphs' => [], 'lists' => [], 'disabledGraphs' => []];
 
-        $listOfSpreads = $this->fetchAll('DESC', 'date_creation');
+        $listOfSpreads = $this->fetchAll('DESC', 'date_creation', 0, 0, ['customsql' => 't.status > ' . self::STATUS_DELETED]);
         if (!is_array($listOfSpreads)) {
             $listOfSpreads = [];
         }
 
         $signatory     = new SaturneSignature($this->db);
-        $signatories   = $signatory->fetchAll('', '', 0, 0, ['customsql' => 't.object_type = "' . $this->element . '" AND t.element_id <> 0']);
+        $signatories   = $signatory->fetchAll('', '', 0, 0, ['customsql' => "t.object_type = '" . $this->db->escape($this->element) . "' AND t.element_id <> 0"]);
         if (!is_array($signatories)) {
             $signatories = [];
         }
+        // The people of a deleted spread are still in the signature table
+        $signatories = array_filter($signatories, function ($signatory) use ($listOfSpreads) {
+            return isset($listOfSpreads[$signatory->fk_object]);
+        });
 
         if (empty($dashboardConfig->graphs->LastSpreadList->hide)) {
-            $array['lists'][] = $this->getLastSpreadList($listOfSpreads, $signatories);
+            $array['lists'][] = $this->getLastSpreadList(array_slice($listOfSpreads, 0, 3), $signatories);
         } else {
             $array['disabledGraphs']['LastSpreadList'] = $langs->transnoentities('3LastSpreadList');
         }
@@ -368,15 +394,10 @@ class DoliletterAttendanceSheet extends SaturneObject
             }
         }
         foreach ($listOfSpreads as $spread) {
-
-            $objectsMetadata[$spread->object_type]['object']->fetch($spread->id);
-            $namefield = trim(end(explode(',', $objectsMetadata[$spread->object_type]['name_field'])));
-            $objectLabel = $objectsMetadata[$spread->object_type]['object']->$namefield;
-
             $arrayLastSpreadList[] = [
                 'Ref'             => ['value' => $spread->getNomUrl(1, '', 1, '', -1, 2)],
-                'Libelle'         => ['value' => $objectLabel],
-                'Object'          => ['value' => $langs->trans($objectsMetadata[$spread->object_type]['langs'])],
+                'Libelle'         => ['value' => dol_escape_htmltag(doliletter_spread_get_object_label($objectsMetadata, $spread->object_type, (int) $spread->fk_object))],
+                'Object'          => ['value' => $langs->trans($objectsMetadata[$spread->object_type]['langs'] ?? $spread->object_type)],
                 'NumberOfPersons' => ['value' => (empty($numberOfPersons[$spread->id]) ? 0 : $numberOfPersons[$spread->id])],
            ];
         }

@@ -96,6 +96,84 @@ function doliletter_spread_get_objects_metadata(): array
 }
 
 /**
+ * Get the label of a diffused object, to tell it apart from its ref in the lists of spreads
+ *
+ * @param  array<string, array<string, mixed>> $objectsMetadata Saturne objects metadata
+ * @param  string                              $objectType      Type of the spread source object
+ * @param  int                                 $objectId        ID of the spread source object
+ * @return string                                               Label, empty when the object cannot be loaded (deleted, module disabled)
+ */
+function doliletter_spread_get_object_label(array $objectsMetadata, string $objectType, int $objectId): string
+{
+    global $db;
+
+    $className = $objectsMetadata[$objectType]['class_name'] ?? '';
+    if (!dol_strlen($className) || !class_exists($className) || $objectId <= 0) {
+        return '';
+    }
+
+    // Not the object of the metadata, which would keep the label of the previous line when its own is empty
+    $spreadObject = new $className($db);
+    if ($spreadObject->fetch($objectId) <= 0) {
+        return '';
+    }
+
+    // The metadata of many Dolibarr objects give no label field: their own label is then shown (product), or
+    // the fields of their name, the ref aside (contact, ticket)
+    foreach ([$objectsMetadata[$objectType]['label_field'] ?? '', 'label', $objectsMetadata[$objectType]['name_field'] ?? ''] as $labelFields) {
+        $labels = [];
+        foreach (array_diff(array_map('trim', explode(',', $labelFields)), ['', 'ref']) as $labelField) {
+            $labels[] = (string) ($spreadObject->$labelField ?? '');
+        }
+
+        $label = trim(dol_string_nohtmltag(implode(' ', $labels)));
+        if (dol_strlen($label)) {
+            return $label;
+        }
+    }
+
+    return '';
+}
+
+/**
+ * Count the attendance sheets an object ever had, the deleted ones included
+ *
+ * @param  string                                $objectType Type of the spread source object
+ * @param  int                                   $objectId   ID of the spread source object
+ * @return array{total: int, deleted: int}                   Number of sheets, and of deleted ones among them
+ */
+function doliletter_spread_count_attendance_sheets(string $objectType, int $objectId): array
+{
+    global $db;
+
+    $sql  = 'SELECT COUNT(*) as total, SUM(CASE WHEN status <= ' . DoliletterAttendanceSheet::STATUS_DELETED . ' THEN 1 ELSE 0 END) as deleted';
+    $sql .= ' FROM ' . MAIN_DB_PREFIX . 'doliletter_attendance_sheet';
+    $sql .= " WHERE object_type = '" . $db->escape($objectType) . "' AND fk_object = " . $objectId;
+    $sql .= ' AND entity IN (' . getEntity('doliletter_attendance_sheet') . ')';
+
+    $resql = $db->query($sql);
+    $obj   = $resql ? $db->fetch_object($resql) : null;
+
+    return ['total' => (int) ($obj->total ?? 0), 'deleted' => (int) ($obj->deleted ?? 0)];
+}
+
+/**
+ * Tell whether the spread of an object was deleted, and not opened again since
+ *
+ * An object never diffused yet has no sheet either: only a deleted one closes the public link.
+ *
+ * @param  string $objectType Type of the spread source object
+ * @param  int    $objectId   ID of the spread source object
+ * @return bool               True if the spread was deleted
+ */
+function doliletter_spread_is_deleted(string $objectType, int $objectId): bool
+{
+    $sheets = doliletter_spread_count_attendance_sheets($objectType, $objectId);
+
+    return $sheets['total'] > 0 && $sheets['total'] == $sheets['deleted'];
+}
+
+/**
  * Create the attendance sheet backing a spread the first time someone is added to it.
  *
  * @param  DoliletterAttendanceSheet $attendanceSheet Attendance sheet, already fetched (may be empty)
@@ -127,7 +205,11 @@ function doliletter_spread_ensure_attendance_sheet(DoliletterAttendanceSheet $at
     // then attributed to the owner of the diffused object, the one who asked for the spread.
     $sheetAuthorId = ($user->id > 0) ? (int) $user->id : (int) $objectsMetadata[$objectType]['object']->fk_user_creat;
 
-    $attendanceSheet->ref           = $objectsMetadata[$objectType]['object']->ref;
+    // The PDF of a sheet is named after its ref: without a ref of its own, a spread opened again after a
+    // deletion would show, then overwrite, the signed sheet of the deleted one
+    $sheetsCount = doliletter_spread_count_attendance_sheets($objectType, $objectId)['total'];
+
+    $attendanceSheet->ref           = $objectsMetadata[$objectType]['object']->ref . ($sheetsCount > 0 ? '-' . ($sheetsCount + 1) : '');
     $attendanceSheet->status        = $attendanceSheet::STATUS_VALIDATED;
     $attendanceSheet->fk_object     = $objectId;
     $attendanceSheet->object_type   = $objectType;
