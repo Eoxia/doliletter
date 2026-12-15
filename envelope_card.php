@@ -55,6 +55,8 @@ require_once './lib/doliletter_envelope.lib.php';
 require_once './lib/doliletter.lib.php';
 require_once './lib/doliletter_function.lib.php';
 
+dol_include_once('/saturne/lib/saturne_functions.lib.php');
+
 global $db, $conf, $langs, $user, $hookmanager;
 
 // Load translation files required by the page
@@ -1481,11 +1483,15 @@ if ($object->id > 0 && (empty($action) || ($action != 'edit' && $action != 'conf
 		}
 		if ($permissiontoadd) {
 			$button_edit = '<a class="butAction" id="actionButtonEdit" href="' . $_SERVER["PHP_SELF"].'?id='.$object->id.'&action=edit&token='.newToken().'"' .'>' . $langs->trans("Modify"). '</a>' . "\n";
-			$button_edit_with_confirm = '<span class="butAction" id="actionButtonInProgress">' . $langs->trans("Modify"). '</span>' . "\n";
+			$button_edit_with_confirm = saturne_get_action_button('actionButtonInProgress', $langs->trans('Modify'), 'setInProgress', $_SERVER['PHP_SELF'] . '?id=' . $object->id) . "\n";
 			$button_edit_disabled = '<a class="butActionRefused classfortooltip"  title="'. $langs->trans('CantEditAlreadySigned').'"'.'>' . $langs->trans("Modify") . '</a>' . "\n";
 			print ($object->status == 0 ?  $button_edit : ($object->status == 1 ? $button_edit_with_confirm : $button_edit_disabled));
 			print '<a class="'. ($object->status == 0 ? 'butAction" id="actionButtonSign" href="' . dol_buildpath('/doliletter/envelope_signature.php', 1) . '?id='.$object->id.'&mode=init&token='.newToken().'"' : 'butActionRefused classfortooltip" title="'. $langs->trans('AlreadySigned').'"')  .' >' . $langs->trans("Sign") . '</a>' . "\n";
-			print '<span class="' . ($object->status == 1 ? 'butAction"  id="actionButtonLock"' : 'butActionRefused classfortooltip" title="' . dol_escape_htmltag($langs->trans("EnvelopeMustBeSigned")) . '"') . '>' . $langs->trans("Lock") . '</span>';
+			if ($object->status == 1) {
+				print saturne_get_action_button('actionButtonLock', $langs->trans('Lock'), 'setLocked', $_SERVER['PHP_SELF'] . '?id=' . $object->id);
+			} else {
+				print '<span class="butActionRefused classfortooltip" title="' . dol_escape_htmltag($langs->trans('EnvelopeMustBeSigned')) . '">' . $langs->trans('Lock') . '</span>';
+			}
 			// Sending by email needs an address: with none for the contact nor for the third party, the letter goes by post
 			if (($object->status == 2 || $object->status == 4) && !dol_strlen($contact->email) && !dol_strlen($thirdparty->email)) {
 				print '<a class="butActionRefused classfortooltip" title="' . dol_escape_htmltag($langs->trans('NoEmailForReceiverSendByLetter')) . '">' . $langs->trans('SendMail') . '</a>' . "\n";
@@ -1495,7 +1501,7 @@ if ($object->id > 0 && (empty($action) || ($action != 'edit' && $action != 'conf
 			print '<a class="'. ($object->status == 2 ? 'butAction" id="actionButtonSendLetter" href="' . $_SERVER["PHP_SELF"].'?id='.$object->id.'&action=letterpresend&mode=init&model='.$modelselected.'&token='.newToken().'"' : 'butActionRefused classfortooltip" title="'. $langs->trans('MustBeSignedBeforeSending').'"').' >' . $langs->trans("SendLetter") . '</a>' . "\n";
 			print '<a class="'. ($object->status == 3 ? 'butAction" id="actionSendingProof" href="' . $_SERVER["PHP_SELF"].'?id='.$object->id.'&action=uploadSendingProof&token='.newToken() : 'butActionRefused classfortooltip" title="'. $langs->trans('MustBeSentBeforeSendingProof').'"').'">' . $langs->trans("UploadSendingProof") . '</a>' . "\n";
 			print '<a class="'. ($object->status == 3 ? 'butAction" id="actionButtonUploadReceiptAcknowledgement" href="' . $_SERVER["PHP_SELF"].'?id='.$object->id.'&action=uploadAcknowledgementReceipt&token='.newToken() : 'butActionRefused classfortooltip" title="'. $langs->trans('MustBeSentBeforeAcknowledgementReceipt').'"').'">' . $langs->trans("UploadAcknowledgementReceipt") . '</a>' . "\n";
-			print '<span class="butAction" id="actionButtonClone" title="" href="' . $_SERVER["PHP_SELF"] . '?id=' . $object->id . '&action=clone' . '">' . $langs->trans("ToClone") . '</span>';
+			print saturne_get_action_button('actionButtonClone', $langs->trans('ToClone'), 'clone', $_SERVER['PHP_SELF'] . '?id=' . $object->id);
 		} else {
 			print '<a class="butActionRefused classfortooltip" href="#" title="' . dol_escape_htmltag($langs->trans("NotEnoughPermissions")) . '">' . $langs->trans('Modify') . '</a>' . "\n";
 			print '<a class="butActionRefused classfortooltip" href="#" title="' . dol_escape_htmltag($langs->trans("NotEnoughPermissions")) . '">' . $langs->trans('Sign') . '</a>' . "\n";
