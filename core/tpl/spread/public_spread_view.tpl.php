@@ -1921,6 +1921,7 @@ function validateSignature() {
         // was ticking them, so they travel with the signature and are saved just before it
         var acknowledgedRisks = window.ppRiskAck ? window.ppRiskAck.getAcknowledgedCategories() : [];
 
+        // csrf-exempt: public page, add_spread.php defines NOCSRFCHECK
         $.ajax({
             method: 'POST',
             url: document.URL + window.saturne.toolbox.getQuerySeparator(document.URL) + 'action=validate_signature&signatory_id=' + currentUserIndex,
