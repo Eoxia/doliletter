@@ -175,6 +175,7 @@ if ($signatories <= 0) {
 
 print '<div class="fichecenter">';
 
+print '<div class="div-table-responsive-no-min">';
 print '<table class="centpercent noborder">';
 
 print '<tr class="liste_titre">';
@@ -244,6 +245,7 @@ foreach ($signatories as $signatory) {
 }
 
 print '</table>';
+print '</div>';
 
 print '<div class="fichehalfleft">';
 print saturne_show_documents($modulePart, $dirFiles, $fileDir, $urlSource, $permissiontoadd, $permissiontodelete, '', 1, 0, 0, 0, 0, '', '', $langs->defaultlang, 0, $object, 0, 'remove_file', !empty($signatories), $langs->trans('ThereIsNoSignatoryError'));
