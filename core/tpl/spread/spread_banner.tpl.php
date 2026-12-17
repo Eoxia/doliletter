@@ -50,3 +50,8 @@ $moreHtmlRef .= dol_string_nohtmltag($object->note_public, 1);
 $moreHtmlRef .= '</div>';
 
 saturne_banner_tab($objectsMetadata[$fromType]['object'], 'fromtype=' . $fromType . '&fromid', $linkBack, 1, 'rowid', ($fromType == 'productlot' ? 'batch' : 'ref'), $moreHtmlRef);
+
+// Without a word, the missing signatories and the closed link of a deleted spread would look like a bug
+if (empty($object->id) && doliletter_spread_is_deleted($fromType, (int) $fromId)) {
+    print '<div class="warning">' . $langs->trans('SpreadDeletedWarning') . '</div>';
+}
