@@ -483,7 +483,7 @@ class DoliletterSignature extends CommonObject
 		$filter = array('customsql' => 'fk_object=' . $fk_object . ' AND status!=0');
 
 		if (strlen($role)) {
-			$filter['customsql'] .= ' AND role = "' . $role . '"';
+			$filter['customsql'] .= " AND role = '" . $this->db->escape($role) . "'";
 			return $this->fetchAll('', '', 0, 0, $filter, 'AND');
 		} else {
 			$signatories = $this->fetchAll('', '', 0, 0, $filter, 'AND');
@@ -639,7 +639,7 @@ class DoliletterSignature extends CommonObject
 	function deletePreviousSignatories($role, $fk_object)
 	{
 		global $user;
-		$filter = array('customsql' => ' role="' . $role . '" AND fk_object=' . $fk_object);
+		$filter = array('customsql' => " role='" . $this->db->escape($role) . "' AND fk_object=" . $fk_object);
 		$signatoriesToDelete = $this->fetchAll('', '', 0, 0, $filter, 'AND');
 
 		if ( ! empty($signatoriesToDelete) && $signatoriesToDelete > 0) {

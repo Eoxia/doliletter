@@ -142,6 +142,7 @@ function doliletter_get_spread_usage(): array
 
     $sql  = 'SELECT object_type, COUNT(*) as nb FROM ' . MAIN_DB_PREFIX . 'doliletter_attendance_sheet';
     $sql .= ' WHERE entity IN (' . getEntity('doliletter_attendance_sheet') . ')';
+    $sql .= ' AND status >= 0'; // A deleted spread no longer counts
     $sql .= ' GROUP BY object_type';
 
     $resql = $db->query($sql);

@@ -99,19 +99,9 @@ class ActionsDoliletter
         if (preg_match('/spreadlist/', $parameters['context'])) {
             if ($parameters['key'] == 'number_of_users') {
 
-                dol_include_once('/saturne/class/saturnesignature.class.php');
-                $signatory = new SaturneSignature($this->db, 'doliletter', 'spread');
+                dol_include_once('/doliletter/lib/doliletter_spread.lib.php');
 
-                $signatories = $signatory->fetchSignatory('', $object->id, $object->element);
-                if ($signatories <= 0) {
-                    $signatories = [];
-                } elseif (is_array($signatories)) {
-                    $signatories = current($signatories);
-                }
-                $signatories = array_filter($signatories, function ($signatory) {
-                    return $signatory->element_id != 0;
-                });
-                print count($signatories);
+                print count(doliletter_spread_get_people($this->db, (int) $object->id));
             } elseif ($parameters['key'] == 'label') {
 
                 dol_include_once('/saturne/lib/saturne.lib.php');
@@ -119,17 +109,15 @@ class ActionsDoliletter
 
                 $objectsMetadata    = doliletter_spread_get_objects_metadata();
 
-                $objectsMetadata[$object->object_type]['object']->fetch($object->id);
-                $objectLabel = $objectsMetadata[$object->object_type]['object']->{$objectsMetadata[$object->object_type]['label_field']} ?? '';
-                print $objectLabel;
-
+                print dol_escape_htmltag(doliletter_spread_get_object_label($objectsMetadata, $object->object_type, (int) $object->fk_object));
             } elseif ($parameters['key'] == 'object_type') {
                 dol_include_once('/saturne/lib/saturne.lib.php');
                 dol_include_once('/doliletter/lib/doliletter_spread.lib.php');
 
                 $objectsMetadata    = doliletter_spread_get_objects_metadata();
 
-                $this->results['object_type'] = $langs->trans($objectsMetadata[$object->object_type]['langs']);
+                // The metadata of an object is missing when its module is disabled: its raw type is shown
+                $this->results['object_type'] = $langs->trans($objectsMetadata[$object->object_type]['langs'] ?? $object->object_type);
                 return 1;
             } elseif ($parameters['key'] == 'public_url') {
                 $url = dol_buildpath('/doliletter/public/spread/add_spread.php', 1) . '?id=' . $object->fk_object . '&object_type=' . $object->object_type;
@@ -151,10 +139,9 @@ class ActionsDoliletter
         global $db;
 
         dol_include_once('/doliletter/class/doliletterattendancesheet.class.php');
-        dol_include_once('/saturne/class/saturnesignature.class.php');
+        dol_include_once('/doliletter/lib/doliletter_spread.lib.php');
 
         $attendanceSheet = new DoliletterAttendanceSheet($db, 'doliletter');
-        $signatory       = new SaturneSignature($db, 'doliletter', 'spread');
 
         if (strpos($parameters['context'], 'main') !== false) {
             if (!empty($parameters['head'])) {
@@ -162,21 +149,18 @@ class ActionsDoliletter
                     if (is_array($headTab) && count($headTab) > 0) {
                         if (isset($headTab[2]) && $headTab[2] == 'spread' && strpos($headTab[1], 'badge') === false) {
 
-                            $attendanceSheet->fetch(0, '', ' AND object_type = ' . "'" . $object->element . "'" . ' AND fk_object = ' . $object->id);
+                            // The sheet is stored under the type the tab links to, which is not the element of every object (Digirisk)
+                            parse_str((string) parse_url($headTab[0], PHP_URL_QUERY), $tabParameters);
+                            $objectType = (string) ($tabParameters['fromtype'] ?? $object->element);
+
+                            $attendanceSheet->fetch(0, '', " AND object_type = '" . $db->escape($objectType) . "' AND fk_object = " . ((int) $object->id));
 
                             if (empty($attendanceSheet->id)) {
                                 continue;
                             }
 
-                            $signatories = $signatory->fetchSignatory('', $attendanceSheet->id ?? 0, $attendanceSheet->element);
-                            if ($signatories <= 0) {
-                                $signatories = [];
-                            } elseif (is_array($signatories)) {
-                                $signatories = current($signatories);
-                            }
-                            $totalNumberOfSignatories = count(array_filter($signatories, function ($signatory) {
-                                return $signatory->element_id != 0;
-                            }));
+                            $signatories              = doliletter_spread_get_people($db, (int) $attendanceSheet->id);
+                            $totalNumberOfSignatories = count($signatories);
                             $totalNumberOfSignedSignatories = count(array_filter($signatories, function ($signatory) {
                                 return !empty($signatory->signature);
                             }));
