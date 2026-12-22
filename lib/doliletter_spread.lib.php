@@ -392,6 +392,28 @@ function doliletter_spread_ecm_file_is_on_disk(EcmFilesLine $ecmFile): bool
 }
 
 /**
+ * Type of a video that a browser plays, from the extension of its file.
+ *
+ * dol_mimetype() does not know the film of an iPhone (.mov) and answers application/octet-stream. A format no
+ * browser plays (avi, wmv...) gets none, so the public page offers it to download instead of a mute player.
+ *
+ * @param  string $filename Name of the file
+ * @return string           Type of the video, or '' if a browser does not play it
+ */
+function doliletter_spread_get_video_mime_type(string $filename): string
+{
+    $videoTypes = [
+        'mp4'  => 'video/mp4',
+        'm4v'  => 'video/mp4',
+        'mov'  => 'video/quicktime',
+        'webm' => 'video/webm',
+        'ogv'  => 'video/ogg',
+    ];
+
+    return $videoTypes[strtolower(pathinfo($filename, PATHINFO_EXTENSION))] ?? '';
+}
+
+/**
  * Directory a document added from the documents tab of a spread is saved in: the one of the attached
  * files tab of the diffused object, so that the document is found there too.
  *

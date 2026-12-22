@@ -172,8 +172,13 @@ foreach ($linkedFilesFavorite as $file) {
     $fileCard .= '<a class="spread-featured-file__download" href="' . $fileUrl . '" download><i class="fas fa-download"></i>' . dol_escape_htmltag($langs->transnoentities('Download')) . '</a>';
     $fileCard .= '</div>';
 
-    if ($fileMimeType == 'video/mp4') { ?>
-        <video src="<?php echo $fileUrl; ?>" controls width="100%" height="600px">
+    // Une video se lit au fur et a mesure par stream.php, qui repond aux plages d'octets : document.php envoie
+    // le fichier entier, et une video de telephone range son index a la fin, donc rien ne s'affichait avant la
+    // fin du telechargement. preload="metadata" : seuls le debut et l'index arrivent avant le clic sur lecture.
+    // Pas seulement le mp4 : le film d'un iPhone est un mov.
+    if (doliletter_spread_get_video_mime_type($file->filename) !== '') {
+        $streamUrl = dol_buildpath('/doliletter/public/spread/stream.php', 1) . '?hashp=' . urlencode($file->share); ?>
+        <video src="<?php echo $streamUrl; ?>" controls playsinline preload="metadata" width="100%" height="600px">
             <?php echo $langs->trans('SpreadVideoNotSupported'); ?>
         </video>
     <?php } elseif ($fileMimeType == 'application/pdf' && $featuredOnTouchDevice) {
