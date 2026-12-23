@@ -71,7 +71,13 @@ if (in_array($action, ['toggle_link', 'toggle_all_links', 'clean_unused_links'])
     } elseif ($action == 'toggle_all_links') {
         $value = GETPOSTINT('value');
 
-        foreach (array_keys(doliletter_get_spreadable_objects()) as $objectType) {
+        // The objects of a feature turned off are not in the list: they keep their choice
+        $spreadableObjects = doliletter_get_spreadable_objects();
+        if (function_exists('saturne_filter_offered_linkable_objects')) {
+            $spreadableObjects = saturne_filter_offered_linkable_objects($spreadableObjects);
+        }
+
+        foreach (array_keys($spreadableObjects) as $objectType) {
             $constName = DOLILETTER_SPREAD_LINK_CONST_PREFIX . strtoupper($objectType);
             dolibarr_set_const($db, $constName, $value, 'integer', 0, '', $conf->entity);
         }
